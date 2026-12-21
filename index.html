@@ -1,1542 +1,541 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AIBookingDesk — AI Receptionist &amp; 24/7 Appointment Booking Assistant</title>
-  <meta name="description" content="AIBookingDesk is an AI receptionist that answers every web chat and WhatsApp inquiry and books appointments 24/7 for dental clinics, veterinary clinics, home contractors and auto repair shops." />
-  <meta name="theme-color" content="#05070d" />
-  <meta property="og:title" content="AIBookingDesk — Never miss another customer call or chat" />
-  <meta property="og:description" content="AI receptionist that books appointments 24/7 for local service businesses." />
-  <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%2305070d'/%3E%3Crect x='20' y='28' width='60' height='48' rx='20' fill='%2322e5ff'/%3E%3Crect x='30' y='42' width='40' height='20' rx='10' fill='%2305070d'/%3E%3C/svg%3E" />
-
-  <script>document.documentElement.classList.add('js');</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: { obsidian: '#05070d', ink: '#0b1020', neon: '#22e5ff', volt: '#8b5cf6' },
-          fontFamily: { display: ['"Space Grotesk"', 'Inter', 'sans-serif'], sans: ['Inter', 'system-ui', 'sans-serif'] }
-        }
-      }
-    };
-  </script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIBookingDesk — After-Hours Booking Demo, Templates &amp; Calculator</title>
+  <meta name="description" content="Free after-hours booking demos, copy-paste WhatsApp auto-reply templates, widget preview, and missed-inquiry revenue calculator for dental, veterinary, plumbing, and auto shops." />
   <style>
-    :root { --cyan: #22e5ff; --violet: #8b5cf6; }
-    body { background: #05070d; color: #e6ebf5; font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-
-    /* ---------- Background: glowing grid + orbs ---------- */
-    .bg-grid {
-      position: fixed; inset: 0; z-index: -3; pointer-events: none;
-      background-image:
-        linear-gradient(rgba(34,229,255,.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(34,229,255,.07) 1px, transparent 1px);
-      background-size: 56px 56px;
-      -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 15%, #000 25%, transparent 78%);
-              mask-image: radial-gradient(ellipse 90% 70% at 50% 15%, #000 25%, transparent 78%);
+    :root {
+      --bg: #f6f7f5;
+      --surface: #ffffff;
+      --ink: #18201c;
+      --muted: #526058;
+      --line: #d5dcd7;
+      --brand: #1b4d3e;
+      --brand-hover: #143b2f;
+      --soft: #e9efec;
     }
-    .orb { position: fixed; z-index: -2; border-radius: 9999px; filter: blur(110px); pointer-events: none; opacity: .5; }
-    .orb-1 { width: 520px; height: 520px; left: -140px; top: -120px; background: rgba(34,229,255,.28); }
-    .orb-2 { width: 560px; height: 560px; right: -160px; top: 220px; background: rgba(139,92,246,.30); }
-    .orb-3 { width: 480px; height: 480px; left: 30%; bottom: -200px; background: rgba(34,229,255,.14); }
-
-    /* ---------- Glass + buttons ---------- */
-    .glass {
-      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
-      border: 1px solid rgba(255,255,255,.10);
-      -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-      box-shadow: 0 20px 60px -20px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08);
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
     }
-    .glass-glow { box-shadow: 0 0 0 1px rgba(34,229,255,.25), 0 0 60px -10px rgba(139,92,246,.45), 0 30px 80px -30px rgba(34,229,255,.35), inset 0 1px 0 rgba(255,255,255,.1); }
-    .gradient-text { background: linear-gradient(100deg, #22e5ff 10%, #8b5cf6 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .btn-primary {
-      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-      background: linear-gradient(135deg, #22e5ff, #8b5cf6); color: #04060c; font-weight: 700;
-      border-radius: 9999px; padding: .85rem 1.5rem; transition: transform .2s, box-shadow .2s, filter .2s;
-      box-shadow: 0 0 0 1px rgba(255,255,255,.2) inset, 0 10px 40px -8px rgba(34,229,255,.6);
+    p, li, button, input, label, select, nav, footer, pre, .ui {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 0 0 1px rgba(255,255,255,.3) inset, 0 14px 50px -6px rgba(139,92,246,.7); }
-    .btn-primary:focus-visible, .btn-ghost:focus-visible, .chip:focus-visible { outline: 2px solid #22e5ff; outline-offset: 3px; }
-    .btn-ghost {
-      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-      border: 1px solid rgba(255,255,255,.18); color: #e6ebf5; font-weight: 600; border-radius: 9999px;
-      padding: .85rem 1.5rem; background: rgba(255,255,255,.04); transition: background .2s, border-color .2s;
+    a { color: var(--brand); }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 0;
     }
-    .btn-ghost:hover { background: rgba(255,255,255,.09); border-color: rgba(34,229,255,.5); }
-
-    /* ---------- Scroll reveal ---------- */
-    .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
-    .js .reveal.in { opacity: 1; transform: none; }
-
-    /* ---------- Robot SVG animations ---------- */
-    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-    @keyframes bob { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4px) rotate(-1.2deg); } }
-    @keyframes blink { 0%,90%,100% { transform: scaleY(1); } 94% { transform: scaleY(.08); } }
-    @keyframes scan { from { transform: translateX(0); } to { transform: translateX(84px); } }
-    @keyframes ring { 0% { transform: scale(1); opacity: .75; } 100% { transform: scale(2.8); opacity: 0; } }
-    @keyframes bar { 0%,100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
-    @keyframes dash { to { stroke-dashoffset: -48; } }
-    @keyframes beacon { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-    @keyframes dots { 0%,80%,100% { transform: translateY(0); opacity: .4; } 40% { transform: translateY(-4px); opacity: 1; } }
-    @keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-    .float { animation: floaty 6s ease-in-out infinite; }
-    .float.f2 { animation-duration: 7.5s; animation-delay: -2s; }
-    .float.f3 { animation-duration: 6.8s; animation-delay: -4s; }
-    .bob { animation: bob 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-    .blink { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
-    .scan { animation: scan 2.4s ease-in-out infinite alternate; }
-    .ring { transform-box: fill-box; transform-origin: center; animation: ring 2.8s ease-out infinite; }
-    .ring.r2 { animation-delay: .9s; } .ring.r3 { animation-delay: 1.8s; }
-    .bar { transform-box: fill-box; transform-origin: center; animation: bar 1.1s ease-in-out infinite; }
-    .flow { stroke-dasharray: 4 8; animation: dash 2.2s linear infinite; }
-    .beacon { animation: beacon 1.6s ease-in-out infinite; }
-
-    /* ---------- Chat widget ---------- */
-    .bubble-bot { background: rgba(255,255,255,.065); border: 1px solid rgba(255,255,255,.10); border-radius: 16px 16px 16px 4px; }
-    .bubble-user { background: linear-gradient(135deg, #22e5ff, #8b5cf6); color: #04060c; font-weight: 500; border-radius: 16px 16px 4px 16px; }
-    .msg-in { animation: msgIn .28s ease both; }
-    .chip {
-      border: 1px solid rgba(34,229,255,.35); background: rgba(34,229,255,.08); color: #bff7ff;
-      border-radius: 9999px; padding: .38rem .8rem; font-size: .78rem; font-weight: 500; transition: all .18s; text-align: left;
+    .brand { font-weight: 700; font-size: 1.05rem; text-decoration: none; color: var(--ink); }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 0.94rem; }
+    nav a { text-decoration: none; color: var(--muted); }
+    nav a:hover { color: var(--ink); }
+    select {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 6px 10px;
+      font-size: 0.9rem;
     }
-    .chip:hover:not(:disabled) { background: rgba(34,229,255,.2); border-color: #22e5ff; transform: translateY(-1px); }
-    .chip:disabled { cursor: default; }
-    .chip-on { background: linear-gradient(135deg, #22e5ff, #8b5cf6) !important; color: #04060c !important; border-color: transparent !important; font-weight: 700; }
-    .dot { width: 6px; height: 6px; border-radius: 9999px; background: #9fb0d6; animation: dots 1.1s infinite; }
-    .dot:nth-child(2) { animation-delay: .15s; } .dot:nth-child(3) { animation-delay: .3s; }
-    #chatLog { scrollbar-width: thin; scrollbar-color: rgba(34,229,255,.35) transparent; }
-    #chatLog::-webkit-scrollbar { width: 6px; } #chatLog::-webkit-scrollbar-thumb { background: rgba(34,229,255,.3); border-radius: 9999px; }
-
-    /* ---------- Range sliders ---------- */
-    input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 9999px; outline: none;
-      background: linear-gradient(90deg, #22e5ff var(--p, 50%), rgba(255,255,255,.12) var(--p, 50%)); }
-    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 5px solid #22e5ff; box-shadow: 0 0 20px rgba(34,229,255,.85); cursor: pointer; }
-    input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 5px solid #22e5ff; box-shadow: 0 0 20px rgba(34,229,255,.85); cursor: pointer; }
-    input[type=range]:focus-visible { outline: 2px solid #8b5cf6; outline-offset: 6px; }
-
-    /* ---------- Currency switch + niche tabs ---------- */
-    .cur-btn { padding: .34rem .6rem; border-radius: 9999px; color: #9fb0d6; transition: all .18s; line-height: 1; white-space: nowrap; }
-    .cur-btn:hover { color: #fff; }
-    .cur-btn[aria-pressed="true"] { background: linear-gradient(135deg, #22e5ff, #8b5cf6); color: #04060c; }
-    .niche-tab {
-      border: 1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.04); color: #c3cde8; border-radius: 12px;
-      padding: .5rem .6rem; font-size: .78rem; font-weight: 600; line-height: 1.2; transition: all .18s; text-align: center;
+    main section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+    h1 { font-size: clamp(1.9rem, 3.6vw, 2.65rem); line-height: 1.18; margin: 0 0 14px; }
+    h2 { font-size: 1.55rem; line-height: 1.25; margin: 0 0 12px; }
+    h3 { font-size: 1.12rem; margin: 0 0 8px; }
+    .lead { font-size: 1.06rem; color: var(--muted); max-width: 68ch; margin: 0 0 22px; }
+    .actions, .tabs, .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn, button {
+      border: 1px solid var(--brand);
+      background: var(--brand);
+      color: #ffffff;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
     }
-    .niche-tab:hover { border-color: rgba(34,229,255,.5); color: #fff; }
-    .niche-tab[aria-selected="true"] {
-      background: linear-gradient(135deg, rgba(34,229,255,.22), rgba(139,92,246,.28)); border-color: #22e5ff; color: #fff;
-      box-shadow: 0 0 18px -4px rgba(34,229,255,.6);
+    .btn:hover, button:hover { background: var(--brand-hover); }
+    .btn-ghost, button.secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
+    .btn-ghost:hover, button.secondary:hover { background: var(--soft); }
+    button[aria-selected="true"] { background: var(--brand); color: #ffffff; border-color: var(--brand); }
+    .panel { background: var(--surface); border: 1px solid var(--line); padding: 20px; margin-top: 16px; }
+    .chat-log { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; min-height: 130px; }
+    .msg { padding: 10px 12px; max-width: 78%; font-size: 0.94rem; border: 1px solid var(--line); }
+    .msg.user { align-self: flex-end; background: var(--soft); }
+    .msg.bot { align-self: flex-start; background: var(--bg); }
+    input[type="text"] {
+      flex: 1 1 240px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      font-size: 0.95rem;
+      background: #ffffff;
+      color: var(--ink);
     }
-    .niche-tab:focus-visible, .cur-btn:focus-visible { outline: 2px solid #22e5ff; outline-offset: 2px; }
-
-    /* ---------- Before / After toggle ---------- */
-    .sc-tab { padding: .6rem 1.15rem; font-size: .85rem; font-weight: 600; border-radius: 9999px; color: #9fb0d6; transition: all .2s; white-space: nowrap; }
-    .sc-tab:hover { color: #fff; }
-    .sc-tab:focus-visible { outline: 2px solid #22e5ff; outline-offset: 2px; }
-    .sc-tab[data-sc="without"][aria-selected="true"] { background: linear-gradient(135deg, #fb7185, #e11d48); color: #fff; box-shadow: 0 0 24px -6px rgba(244,63,94,.7); }
-    .sc-tab[data-sc="with"][aria-selected="true"] { background: linear-gradient(135deg, #22e5ff, #8b5cf6); color: #04060c; box-shadow: 0 0 24px -6px rgba(34,229,255,.7); }
-
-    /* ---------- Form fields ---------- */
-    .field { width: 100%; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: .75rem .9rem; color: #fff; font-size: .95rem; transition: border-color .2s, box-shadow .2s; }
-    .field::placeholder { color: #6f7ba0; }
-    .field:focus { outline: none; border-color: #22e5ff; box-shadow: 0 0 0 3px rgba(34,229,255,.2); }
-    .field.err { border-color: #fb7185; box-shadow: 0 0 0 3px rgba(251,113,133,.15); }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-      .js .reveal { opacity: 1; transform: none; }
+    input[type="range"] { width: 100%; accent-color: var(--brand); margin: 6px 0 16px; }
+    .preview-frame {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      padding: 18px;
+      display: grid;
+      gap: 16px;
     }
+    .preview-widget {
+      background: var(--surface);
+      border: 1px solid var(--brand);
+      padding: 14px;
+      max-width: 340px;
+      justify-self: end;
+      width: 100%;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .stat { background: var(--bg); border: 1px solid var(--line); padding: 14px; }
+    .stat strong {
+      display: block;
+      font-size: 1.45rem;
+      margin-top: 4px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .guide-block { padding: 20px 0; border-top: 1px solid var(--line); }
+    .guide-block:first-of-type { border-top: 0; }
+    .template-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      margin: 10px 0 0;
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+    }
+    .copy-btn { margin-top: 8px; padding: 6px 12px; font-size: 0.85rem; }
+    .note { font-size: 0.88rem; color: var(--muted); }
+    .policy-grid { display: grid; gap: 18px; margin-top: 18px; }
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.92rem; }
   </style>
 </head>
-
-<body class="min-h-screen">
-  <!-- Shared SVG defs (gradients, filters, chat avatar). Kept in the DOM (not display:none) so references resolve. -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <radialGradient id="halo" cx="50%" cy="50%" r="50%">
-        <stop offset="0" stop-color="#22e5ff" stop-opacity=".30" />
-        <stop offset=".6" stop-color="#8b5cf6" stop-opacity=".10" />
-        <stop offset="1" stop-color="#8b5cf6" stop-opacity="0" />
-      </radialGradient>
-      <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#f1f5ff" /><stop offset=".45" stop-color="#a9b8dc" /><stop offset="1" stop-color="#3b4670" />
-      </linearGradient>
-      <linearGradient id="shellDark" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#2b3563" /><stop offset="1" stop-color="#0d1330" />
-      </linearGradient>
-      <linearGradient id="visor" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#0d1739" /><stop offset="1" stop-color="#050818" />
-      </linearGradient>
-      <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#22e5ff" /><stop offset="1" stop-color="#8b5cf6" />
-      </linearGradient>
-      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-        <feGaussianBlur stdDeviation="4" result="b" />
-        <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-      </filter>
-      <clipPath id="visorClip"><rect x="204" y="200" width="112" height="56" rx="28" /></clipPath>
-
-      <symbol id="bot-face" viewBox="0 0 100 100">
-        <rect width="100" height="100" rx="30" fill="#0c1230" />
-        <line x1="50" y1="15" x2="50" y2="24" stroke="#7c8cc4" stroke-width="3" stroke-linecap="round" />
-        <circle cx="50" cy="12" r="4" fill="#22e5ff" />
-        <rect x="22" y="24" width="56" height="52" rx="22" fill="#c9d4f2" />
-        <rect x="29" y="38" width="42" height="22" rx="11" fill="#070b1e" stroke="#22e5ff" stroke-width="2" />
-        <ellipse cx="40" cy="49" rx="4" ry="5" fill="#22e5ff" /><ellipse cx="60" cy="49" rx="4" ry="5" fill="#22e5ff" />
-        <path d="M42 67 Q50 72 58 67" stroke="#3b4670" stroke-width="3" fill="none" stroke-linecap="round" />
-        <rect x="14" y="40" width="10" height="22" rx="5" fill="#8b5cf6" /><rect x="76" y="40" width="10" height="22" rx="5" fill="#8b5cf6" />
-        <path d="M19 60 C19 78 36 86 47 83" stroke="#8b5cf6" stroke-width="2.5" fill="none" stroke-linecap="round" />
-      </symbol>
-    </defs>
-  </svg>
-
-  <div class="bg-grid"></div>
-  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
-
-  <!-- ===================== NAV ===================== -->
-  <header class="fixed top-0 inset-x-0 z-40">
-    <!-- Founding member announcement bar -->
-    <div class="w-full border-b border-white/10 bg-gradient-to-r from-violet-600/35 via-cyan-400/20 to-violet-600/35 backdrop-blur-md">
-      <div class="mx-auto max-w-7xl px-4 py-2 text-center text-[12px] leading-snug sm:text-sm">
-        <span aria-hidden="true">&#128640;</span>
-        <strong class="font-semibold text-white">Founding Member Offer:</strong>
-        14-Day Free Trial + Lock in 50% Off (<span class="font-bold text-neon"><span data-price="founding">$99</span>/mo</span>) for the first 10 businesses.
-        <button type="button" data-open-modal class="ml-1 whitespace-nowrap font-semibold text-neon underline underline-offset-2 hover:text-white">Claim your spot &rarr;</button>
-      </div>
-    </div>
-    <div class="mx-auto max-w-7xl px-4 pt-3 sm:px-5">
-      <nav class="glass rounded-full flex items-center justify-between pl-4 pr-2 py-2" aria-label="Primary">
-        <a href="#top" class="flex items-center gap-2.5 font-display font-bold text-lg tracking-tight">
-          <svg viewBox="0 0 100 100" class="h-8 w-8" aria-hidden="true"><use href="#bot-face" /></svg>
-          <span class="hidden sm:inline">AIBooking<span class="gradient-text">Desk</span></span>
-        </a>
-        <div class="hidden lg:flex items-center gap-6 text-sm text-slate-300">
-          <a class="hover:text-white transition" href="#how">How it works</a>
-          <a class="hover:text-white transition" href="#roi">ROI calculator</a>
-          <a class="hover:text-white transition" href="#pricing">Pricing</a>
-        </div>
-        <div class="flex items-center gap-2">
-          <div id="currencySwitch" role="group" aria-label="Choose currency" class="flex items-center rounded-full border border-white/10 bg-black/30 p-0.5 text-xs font-semibold">
-            <button type="button" class="cur-btn" data-cur="USD" aria-pressed="true" title="US Dollar">$<span class="hidden sm:inline"> USD</span></button>
-            <button type="button" class="cur-btn" data-cur="GBP" aria-pressed="false" title="British Pound">&pound;<span class="hidden sm:inline"> GBP</span></button>
-            <button type="button" class="cur-btn" data-cur="EUR" aria-pressed="false" title="Euro">&euro;<span class="hidden sm:inline"> EUR</span></button>
-            <button type="button" class="cur-btn" data-cur="AUD" aria-pressed="false" title="Australian Dollar">A$<span class="hidden sm:inline"> AUD</span></button>
-          </div>
-          <button type="button" data-open-modal class="btn-primary !py-2.5 !px-4 text-sm sm:!px-5">Start Free Trial</button>
-        </div>
+<body>
+  <header id="top">
+    <div class="wrap nav-bar">
+      <a class="brand" href="#top">AIBookingDesk</a>
+      <nav aria-label="Primary navigation">
+        <a href="#demo">Demo</a>
+        <a href="#preview">Widget Preview</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#guides">Templates</a>
+        <a href="#support">Support</a>
+        <select id="currency" aria-label="Currency">
+          <option value="USD">USD ($)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="AUD">AUD (A$)</option>
+        </select>
       </nav>
     </div>
   </header>
 
-  <main id="top">
-    <!-- ===================== HERO ===================== -->
-    <section class="relative pt-40 pb-16 lg:pt-48">
-      <div class="mx-auto max-w-7xl px-5">
-        <div class="mx-auto max-w-4xl text-center">
-          <div class="inline-flex items-center gap-2.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-xs font-semibold text-emerald-300">
-            <span class="relative flex h-2.5 w-2.5"><span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span><span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span></span>
-            AI Agent Online • Booking 24/7
-          </div>
-          <h1 class="font-display mt-6 text-4xl sm:text-5xl lg:text-7xl font-bold leading-[1.05] tracking-tight">
-            Never miss another <span class="gradient-text">customer call or chat</span> again.
-          </h1>
-          <p class="mx-auto mt-6 max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed">
-            AIBookingDesk is the AI receptionist that answers every web chat and WhatsApp inquiry in seconds and books the appointment straight into your calendar &mdash; day, night and weekends. The customer who would have hung up on voicemail is now a booked job.
-          </p>
-          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button type="button" data-open-modal class="btn-primary text-base">Start 14-Day Free Trial
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </button>
-            <a href="#demo" class="btn-ghost text-base">Try the live demo &darr;</a>
-          </div>
-          <p class="mt-5 text-xs text-slate-400">Built for dental clinics &bull; veterinary clinics &bull; home contractors &bull; auto repair &mdash; US, UK, EU &amp; Australia</p>
-        </div>
-
-        <!-- Trust strip (hero) -->
-        <ul class="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Setup, compatibility, privacy and guarantee">
-          <li class="glass flex items-start gap-3 rounded-2xl px-4 py-3 text-left">
-            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-cyan-300/30 bg-cyan-300/10 text-neon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" /></svg></span>
-            <span class="min-w-0"><span class="block text-[13px] font-semibold leading-snug text-white">24-Hour Done-For-You Setup</span><span class="mt-0.5 block text-xs leading-snug text-slate-400">We build and launch it for you</span></span>
-          </li>
-          <li class="glass flex items-start gap-3 rounded-2xl px-4 py-3 text-left">
-            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-violet-300/30 bg-violet-300/10 text-violet-300"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3" /><path d="M16 2v4M8 2v4M3 10h18" /></svg></span>
-            <span class="min-w-0"><span class="block text-[13px] font-semibold leading-snug text-white">Works with Google, Outlook &amp; Apple Calendar</span><span class="mt-0.5 block text-xs leading-snug text-slate-400">Use the calendar you already have</span></span>
-          </li>
-          <li class="glass flex items-start gap-3 rounded-2xl px-4 py-3 text-left">
-            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-cyan-300/30 bg-cyan-300/10 text-neon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" /><path d="M9 12l2 2 4-4" /></svg></span>
-            <span class="min-w-0"><span class="block text-[13px] font-semibold leading-snug text-white">GDPR &amp; Data-Safe</span><span class="mt-0.5 block text-xs leading-snug text-slate-400">Privacy-first handling of customer data</span></span>
-          </li>
-          <li class="flex items-start gap-3 rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.07] px-4 py-3 text-left">
-            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-emerald-300/30 bg-emerald-300/10 text-emerald-300"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8 12.5l3 3 5-6" /></svg></span>
-            <span class="min-w-0"><span class="block text-[13px] font-semibold leading-snug text-white">3-Appointment Trial Guarantee</span><span class="mt-0.5 block text-xs leading-snug text-emerald-200">Pay <span data-zero>$0</span> if it doesn't book</span></span>
-          </li>
-        </ul>
-
-        <!-- Robot + Demo widget -->
-        <div class="mt-14 grid gap-6 lg:grid-cols-2 items-stretch">
-          <!-- ROBOT PANEL -->
-          <div class="glass glass-glow relative rounded-3xl p-4 sm:p-6 overflow-hidden reveal">
-            <div class="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-black/40 px-3 py-1 text-[11px] font-semibold text-emerald-300">
-              <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span></span>
-              AI Agent Online • Booking 24/7
-            </div>
-
-            <svg viewBox="0 0 520 470" class="mx-auto w-full max-w-[560px] h-auto" role="img" aria-label="Animated illustration of a futuristic AI robot receptionist wearing a headset, surrounded by floating holographic calendar cards and incoming call waves">
-              <ellipse cx="260" cy="250" rx="250" ry="215" fill="url(#halo)" />
-
-              <!-- incoming call waves -->
-              <g transform="translate(62,112)">
-                <circle class="ring" r="22" fill="none" stroke="#22e5ff" stroke-width="2" />
-                <circle class="ring r2" r="22" fill="none" stroke="#22e5ff" stroke-width="2" />
-                <circle class="ring r3" r="22" fill="none" stroke="#8b5cf6" stroke-width="2" />
-                <circle r="24" fill="rgba(34,229,255,.14)" stroke="#22e5ff" stroke-width="1.5" />
-                <g transform="translate(-12,-12)">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="none" stroke="#22e5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                </g>
-              </g>
-              <path class="flow" d="M86 128 C140 140 150 196 190 226" fill="none" stroke="url(#neon)" stroke-width="2" stroke-linecap="round" />
-
-              <!-- floating holographic cards -->
-              <g transform="translate(352,28)">
-                <g class="float">
-                  <rect width="132" height="100" rx="14" fill="rgba(10,18,48,.72)" stroke="#22e5ff" stroke-opacity=".7" />
-                  <rect width="132" height="24" rx="14" fill="rgba(34,229,255,.18)" />
-                  <text x="12" y="16" fill="#bff7ff" font-size="11" font-weight="600" style="font-family:Inter,sans-serif">Tue &bull; 10:30 AM</text>
-                  <g fill="#6f86c9" opacity=".75">
-                    <circle cx="20" cy="42" r="3" /><circle cx="38" cy="42" r="3" /><circle cx="56" cy="42" r="3" /><circle cx="74" cy="42" r="3" /><circle cx="92" cy="42" r="3" /><circle cx="110" cy="42" r="3" />
-                    <circle cx="20" cy="58" r="3" /><circle cx="38" cy="58" r="3" /><circle cx="74" cy="58" r="3" /><circle cx="92" cy="58" r="3" /><circle cx="110" cy="58" r="3" />
-                  </g>
-                  <circle cx="56" cy="58" r="7" fill="#8b5cf6" filter="url(#glow)" />
-                  <rect x="12" y="72" width="76" height="18" rx="9" fill="rgba(52,211,153,.18)" stroke="#34d399" stroke-opacity=".7" />
-                  <text x="22" y="85" fill="#6ee7b7" font-size="10" font-weight="700" style="font-family:Inter,sans-serif">&#10003; BOOKED</text>
-                </g>
-              </g>
-
-              <g transform="translate(8,238)">
-                <g class="float f2">
-                  <rect width="124" height="76" rx="14" fill="rgba(10,18,48,.72)" stroke="#8b5cf6" stroke-opacity=".8" />
-                  <circle cx="24" cy="26" r="12" fill="rgba(139,92,246,.35)" stroke="#8b5cf6" />
-                  <rect x="44" y="18" width="60" height="7" rx="3.5" fill="#9fb0d6" opacity=".8" />
-                  <rect x="44" y="31" width="40" height="6" rx="3" fill="#6f86c9" opacity=".7" />
-                  <rect x="12" y="50" width="100" height="16" rx="8" fill="rgba(52,211,153,.16)" />
-                  <text x="22" y="62" fill="#6ee7b7" font-size="10" font-weight="600" style="font-family:Inter,sans-serif">New lead &bull; WhatsApp</text>
-                </g>
-              </g>
-
-              <g transform="translate(386,232)">
-                <g class="float f3">
-                  <rect width="116" height="64" rx="14" fill="rgba(10,18,48,.72)" stroke="#22e5ff" stroke-opacity=".6" />
-                  <circle cx="24" cy="32" r="11" fill="rgba(34,229,255,.16)" stroke="#22e5ff" />
-                  <path d="M19 32 l4 4 l8 -9" fill="none" stroke="#22e5ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-                  <text x="42" y="29" fill="#e6ebf5" font-size="10.5" font-weight="600" style="font-family:Inter,sans-serif">Reminder</text>
-                  <text x="42" y="43" fill="#9fb0d6" font-size="10" style="font-family:Inter,sans-serif">sent to client</text>
-                </g>
-              </g>
-
-              <!-- ROBOT: torso & desk -->
-              <path d="M148 412 C148 350 190 322 260 322 C330 322 372 350 372 412 Z" fill="url(#shellDark)" stroke="rgba(34,229,255,.4)" />
-              <path d="M200 340 C220 330 300 330 320 340" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2" stroke-linecap="round" />
-              <rect x="224" y="346" width="72" height="34" rx="9" fill="#070b1e" stroke="url(#neon)" stroke-width="1.5" />
-              <g fill="#22e5ff" filter="url(#glow)">
-                <rect class="bar" x="234" y="353" width="6" height="20" rx="3" />
-                <rect class="bar" style="animation-delay:-.2s" x="245" y="353" width="6" height="20" rx="3" />
-                <rect class="bar" style="animation-delay:-.45s" x="256" y="353" width="6" height="20" rx="3" />
-                <rect class="bar" style="animation-delay:-.7s" x="267" y="353" width="6" height="20" rx="3" />
-                <rect class="bar" style="animation-delay:-.9s" x="278" y="353" width="6" height="20" rx="3" />
-              </g>
-              <rect x="244" y="292" width="32" height="34" rx="8" fill="#1a2247" />
-
-              <!-- head group -->
-              <g class="bob">
-                <line x1="260" y1="172" x2="260" y2="148" stroke="#6b7bb0" stroke-width="4" stroke-linecap="round" />
-                <circle class="beacon" cx="260" cy="142" r="7" fill="#22e5ff" filter="url(#glow)" />
-                <rect x="190" y="170" width="140" height="124" rx="48" fill="url(#shell)" />
-                <rect x="190" y="170" width="140" height="124" rx="48" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5" />
-                <path d="M214 184 C232 174 262 172 280 176" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="3" stroke-linecap="round" />
-                <!-- headset band -->
-                <path d="M188 224 C186 152 334 152 332 224" fill="none" stroke="#2a3466" stroke-width="8" stroke-linecap="round" />
-                <path d="M188 224 C186 152 334 152 332 224" fill="none" stroke="url(#neon)" stroke-width="1.5" stroke-linecap="round" opacity=".8" />
-                <!-- ear cups -->
-                <rect x="174" y="210" width="22" height="48" rx="11" fill="#2a3466" stroke="url(#neon)" stroke-width="1.5" />
-                <rect x="324" y="210" width="22" height="48" rx="11" fill="#2a3466" stroke="url(#neon)" stroke-width="1.5" />
-                <circle cx="185" cy="234" r="4" fill="#8b5cf6" filter="url(#glow)" />
-                <circle cx="335" cy="234" r="4" fill="#22e5ff" filter="url(#glow)" />
-                <!-- mic boom -->
-                <path d="M180 256 C174 286 196 298 224 292" fill="none" stroke="#2a3466" stroke-width="4.5" stroke-linecap="round" />
-                <circle cx="228" cy="292" r="6.5" fill="#22e5ff" filter="url(#glow)" />
-                <!-- visor -->
-                <rect x="204" y="200" width="112" height="56" rx="28" fill="url(#visor)" stroke="url(#neon)" stroke-width="2" />
-                <g clip-path="url(#visorClip)">
-                  <rect class="scan" x="204" y="200" width="28" height="56" fill="rgba(34,229,255,.22)" />
-                </g>
-                <ellipse class="blink" cx="234" cy="228" rx="9" ry="11" fill="#22e5ff" filter="url(#glow)" />
-                <ellipse class="blink" cx="286" cy="228" rx="9" ry="11" fill="#22e5ff" filter="url(#glow)" />
-                <path d="M244 272 Q260 283 276 272" fill="none" stroke="#22e5ff" stroke-width="3" stroke-linecap="round" opacity=".85" />
-              </g>
-
-              <!-- desk -->
-              <ellipse cx="260" cy="436" rx="200" ry="14" fill="rgba(34,229,255,.12)" />
-              <rect x="76" y="398" width="368" height="18" rx="9" fill="url(#shellDark)" stroke="url(#neon)" stroke-width="1.5" />
-              <rect x="100" y="418" width="320" height="6" rx="3" fill="rgba(34,229,255,.10)" />
-              <circle cx="214" cy="392" r="12" fill="url(#shell)" />
-              <circle cx="306" cy="392" r="12" fill="url(#shell)" />
-              <!-- desk holo tablet -->
-              <path d="M338 394 L388 394 L398 380 L348 380 Z" fill="rgba(34,229,255,.16)" stroke="#22e5ff" stroke-opacity=".8" />
-              <path d="M110 394 L150 394 L156 384 L116 384 Z" fill="rgba(139,92,246,.2)" stroke="#8b5cf6" stroke-opacity=".8" />
-            </svg>
-          </div>
-
-          <!-- DEMO WIDGET -->
-          <div id="demo" class="glass glass-glow rounded-3xl flex flex-col overflow-hidden reveal scroll-mt-28" aria-label="Live AI receptionist demo">
-            <div class="border-b border-white/10 bg-black/20 p-2.5">
-              <p class="mb-2 px-1 text-[10px] font-semibold uppercase tracking-[.2em] text-slate-400">See it work for your industry</p>
-              <div id="nicheTabs" role="tablist" aria-label="Choose your industry" class="grid grid-cols-2 gap-1.5 xl:grid-cols-4">
-                <button type="button" role="tab" id="tab-dental" data-niche="dental" aria-selected="true" class="niche-tab">&#129463; Dental Clinic</button>
-                <button type="button" role="tab" id="tab-vet" data-niche="vet" aria-selected="false" tabindex="-1" class="niche-tab">&#128062; Veterinary Clinic</button>
-                <button type="button" role="tab" id="tab-contractor" data-niche="contractor" aria-selected="false" tabindex="-1" class="niche-tab">&#128295; Home Contractor</button>
-                <button type="button" role="tab" id="tab-auto" data-niche="auto" aria-selected="false" tabindex="-1" class="niche-tab">&#128663; Auto Repair</button>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 border-b border-white/10 px-4 py-3.5 bg-white/[0.03]">
-              <svg viewBox="0 0 100 100" class="h-10 w-10 shrink-0" aria-hidden="true"><use href="#bot-face" /></svg>
-              <div class="min-w-0 flex-1">
-                <p id="bizName" class="font-display font-semibold leading-tight truncate">BrightSmile Dental</p>
-                <p class="flex items-center gap-1.5 text-xs text-emerald-300"><span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span><span id="agentLine">Ava &bull; AI receptionist &bull; replies instantly</span></p>
-              </div>
-              <span class="rounded-full border border-violet-400/40 bg-violet-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-violet-200">Live demo</span>
-            </div>
-
-            <div id="chatLog" class="flex-1 min-h-[360px] max-h-[420px] overflow-y-auto space-y-3 px-4 py-4" aria-live="polite" aria-label="Conversation"></div>
-
-            <div class="border-t border-white/10 bg-white/[0.02] px-4 pt-3 pb-4">
-              <div id="quickPrompts" class="mb-3 flex flex-wrap gap-2" aria-label="Quick prompts"></div>
-              <form id="chatForm" class="flex items-center gap-2" autocomplete="off">
-                <label for="chatInput" class="sr-only">Type a message</label>
-                <input id="chatInput" type="text" maxlength="200" class="field !rounded-full !py-2.5" placeholder="Ask about services, hours, or booking…" />
-                <button type="submit" class="btn-primary !p-0 h-11 w-11 shrink-0" aria-label="Send message">
-                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>
-                </button>
-              </form>
-              <p class="mt-2 text-[11px] text-slate-500">Simulated demo &mdash; no real appointment is created. Your own bot is trained on your business.</p>
-            </div>
-          </div>
-        </div>
+  <main class="wrap">
+    <section id="hero">
+      <h1>Answer late-night inquiries and book appointments while closed.</h1>
+      <p class="lead">
+        AIBookingDesk is a free testing sandbox, template library, and calculator for dental
+        clinics, veterinary practices, home contractors, and auto repair shops across the US,
+        UK, EU, and Australia. Test sample booking replies, copy ready-to-use auto-replies,
+        and estimate what missed after-hours messages cost each month.
+      </p>
+      <div class="actions">
+        <a class="btn" href="#demo">Try the demo</a>
+        <a class="btn btn-ghost" href="#calculator">Open missed-inquiry calculator</a>
       </div>
     </section>
 
-    <!-- ===================== INDUSTRIES ===================== -->
-    <section class="py-10">
-      <div class="mx-auto max-w-5xl px-5 text-center reveal">
-        <p class="text-xs uppercase tracking-[.25em] text-slate-400">Made for local service businesses</p>
-        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
-          <span class="glass rounded-full px-5 py-2.5 text-sm font-medium">&#129463; Dental clinics</span>
-          <span class="glass rounded-full px-5 py-2.5 text-sm font-medium">&#128062; Veterinary clinics</span>
-          <span class="glass rounded-full px-5 py-2.5 text-sm font-medium">&#128295; Auto repair</span>
-          <span class="glass rounded-full px-5 py-2.5 text-sm font-medium">&#127968; Home contractors</span>
-        </div>
-        <p class="mt-5 text-sm text-slate-400">Serving businesses across the <span class="text-slate-200">US</span> &bull; <span class="text-slate-200">UK</span> &bull; <span class="text-slate-200">EU</span> &bull; <span class="text-slate-200">Australia</span></p>
+    <section id="demo">
+      <h2>Test a sample booking conversation</h2>
+      <p class="lead">Choose a trade to load a front-desk script, then send a test question below.</p>
+      <div class="tabs" role="tablist" aria-label="Industry demos">
+        <button type="button" class="secondary" role="tab" aria-selected="true" data-industry="dental">Dental Clinic</button>
+        <button type="button" class="secondary" role="tab" aria-selected="false" data-industry="vet">Veterinary Clinic</button>
+        <button type="button" class="secondary" role="tab" aria-selected="false" data-industry="contractor">Home Contractor</button>
+        <button type="button" class="secondary" role="tab" aria-selected="false" data-industry="auto">Auto Repair</button>
       </div>
-    </section>
-
-    <!-- ===================== PREVIEW ON YOUR WEBSITE ===================== -->
-    <section id="preview" class="scroll-mt-24 py-20">
-      <div class="mx-auto max-w-6xl px-5">
-        <div class="mx-auto max-w-2xl text-center reveal">
-          <p class="text-sm font-semibold text-neon">Preview on your website</p>
-          <h2 class="font-display mt-2 text-3xl font-bold tracking-tight sm:text-5xl">See it live on <span class="gradient-text">your</span> site.</h2>
-          <p class="mt-4 text-slate-300">Type your business name or website address and we'll show your AI receptionist floating in the corner, ready to book.</p>
-        </div>
-
-        <form id="previewForm" class="glass glass-glow reveal mx-auto mt-10 flex max-w-2xl flex-col gap-2 rounded-3xl p-2.5 sm:flex-row sm:items-center sm:rounded-full" novalidate>
-          <label for="previewInput" class="sr-only">Your business name or website URL</label>
-          <div class="relative flex-1">
-            <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" /></svg>
-            <input id="previewInput" type="text" maxlength="80" autocomplete="off" class="field !rounded-full !border-transparent !bg-transparent !py-3 !pl-12" placeholder="Your business name or website, e.g. brightsmile.com" />
-          </div>
-          <button type="submit" class="btn-primary whitespace-nowrap">Preview Live Widget</button>
+      <div class="panel">
+        <p class="ui" style="margin:0;">
+          <strong id="demo-business">Harbor Dental Practice</strong> &middot;
+          <span id="demo-agent">Hannah, front-desk assistant (sample)</span>
+        </p>
+        <div id="chat-log" class="chat-log" aria-live="polite"></div>
+        <form id="chat-form" class="row">
+          <input id="chat-input" type="text" placeholder="Ask about hours, pricing, or an open slot" />
+          <button type="submit">Send</button>
         </form>
-        <p id="previewErr" class="mt-3 hidden text-center text-sm text-rose-400" role="alert"></p>
-        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-400">
-          <span>Try:</span>
-          <button type="button" class="chip" data-ex="Sunrise Plumbing &amp; HVAC">Sunrise Plumbing &amp; HVAC</button>
-          <button type="button" class="chip" data-ex="Happy Paws Vet">Happy Paws Vet</button>
-          <button type="button" class="chip" data-ex="www.brightsmile-dental.com">brightsmile-dental.com</button>
+        <p class="note" style="margin-bottom:0;">Simulated demo. No real appointment or calendar event is created.</p>
+      </div>
+    </section>
+
+    <section id="preview">
+      <h2>Preview the corner chat box on your business name</h2>
+      <p class="lead">
+        Type any company name or domain to see how an after-hours booking box sits on a
+        plain service webpage. Nothing is fetched from or altered on your live site.
+      </p>
+      <form id="preview-form" class="row">
+        <label for="biz-input" class="ui">Business name or URL</label>
+        <input id="biz-input" type="text" placeholder="Northside Plumbing" />
+        <button type="submit">Update preview</button>
+      </form>
+      <div class="preview-frame">
+        <div>
+          <p class="note" id="preview-url" style="margin:0;">https://northsideplumbing.example</p>
+          <h3 id="preview-title" style="margin-top:4px;">Northside Plumbing</h3>
+          <p style="margin:0;color:var(--muted);">Local service page preview with after-hours booking box in the lower corner.</p>
         </div>
-
-        <div id="previewStage" class="mx-auto mt-10 hidden max-w-5xl scroll-mt-32" style="--pv:#2563eb">
-          <div class="overflow-hidden rounded-2xl border border-white/15 bg-[#0e1328] shadow-[0_30px_100px_-20px_rgba(34,229,255,0.35)]">
-            <!-- browser chrome -->
-            <div class="flex items-center gap-3 border-b border-white/10 bg-[#141a35] px-4 py-2.5">
-              <div class="flex gap-1.5" aria-hidden="true"><span class="h-3 w-3 rounded-full bg-[#ff5f57]"></span><span class="h-3 w-3 rounded-full bg-[#febc2e]"></span><span class="h-3 w-3 rounded-full bg-[#28c840]"></span></div>
-              <div class="hidden max-w-[210px] items-center gap-2 rounded-t-lg bg-[#0e1328] px-3 py-1.5 text-xs text-slate-300 md:flex"><span id="pvFav" class="grid h-4 w-4 shrink-0 place-items-center rounded text-[9px] font-bold text-white" style="background:var(--pv)">A</span><span id="pvTab" class="truncate">Your Business</span></div>
-              <div class="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-black/40 px-3.5 py-1.5 text-xs text-slate-300">
-                <svg class="h-3.5 w-3.5 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
-                <span id="pvUrl" class="truncate">https://www.yourbusiness.com</span>
-              </div>
-            </div>
-
-            <!-- page viewport -->
-            <div id="pvViewport" class="relative h-[500px] overflow-hidden bg-white text-slate-800 sm:h-[540px]">
-              <div class="flex items-center justify-between gap-3 border-b border-slate-200 px-5 py-4 sm:px-8">
-                <div class="flex min-w-0 items-center gap-2.5"><span id="pvLogo" class="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-sm font-bold text-white" style="background:var(--pv)">A</span><span id="pvName" class="font-display truncate text-lg font-bold">Your Business</span></div>
-                <div class="hidden items-center gap-6 text-sm text-slate-500 md:flex"><span>Home</span><span>Services</span><span>About</span><span>Contact</span></div>
-                <span class="hidden shrink-0 rounded-full px-4 py-2 text-xs font-semibold text-white sm:inline" style="background:var(--pv)">Book now</span>
-              </div>
-              <div class="grid gap-6 px-5 py-8 sm:px-8 md:grid-cols-2 md:py-12">
-                <div>
-                  <p class="text-xs font-semibold uppercase tracking-widest" style="color:var(--pv)">Trusted locally</p>
-                  <h3 id="pvHero" class="font-display mt-3 break-words text-3xl font-bold leading-tight sm:text-4xl">Welcome to Your Business</h3>
-                  <div class="mt-4 space-y-2" aria-hidden="true"><div class="h-2.5 w-full rounded bg-slate-200"></div><div class="h-2.5 w-5/6 rounded bg-slate-200"></div><div class="h-2.5 w-2/3 rounded bg-slate-200"></div></div>
-                  <div class="mt-6 flex gap-3"><span class="rounded-full px-5 py-2.5 text-sm font-semibold text-white" style="background:var(--pv)">Get started</span><span class="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-600">Learn more</span></div>
-                </div>
-                <div class="hidden min-h-[220px] rounded-2xl md:block" style="background:linear-gradient(135deg,var(--pv),#0f172a)" aria-hidden="true"></div>
-              </div>
-              <div class="grid grid-cols-3 gap-4 px-5 sm:px-8" aria-hidden="true">
-                <div class="h-24 rounded-xl bg-slate-100"></div><div class="h-24 rounded-xl bg-slate-100"></div><div class="h-24 rounded-xl bg-slate-100"></div>
-              </div>
-
-              <!-- floating AIBookingDesk widget (bottom-right) -->
-              <div class="absolute bottom-4 right-4 z-10 flex max-w-[calc(100%-2rem)] flex-col items-end gap-3 sm:bottom-5 sm:right-5">
-                <div id="pvTeaser" class="hidden max-w-[230px] rounded-2xl rounded-br-sm bg-white px-4 py-3 text-sm font-medium text-slate-800 shadow-xl ring-1 ring-slate-200">Hi! &#128075; Need to book an appointment?</div>
-                <div id="pvPanel" class="hidden w-[300px] max-w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0b1020] text-white shadow-2xl">
-                  <div class="flex items-center gap-3 border-b border-white/10 bg-white/[0.04] px-3.5 py-3">
-                    <svg viewBox="0 0 100 100" class="h-9 w-9 shrink-0" aria-hidden="true"><use href="#bot-face" /></svg>
-                    <div class="min-w-0 flex-1"><p id="pvPanelName" class="font-display truncate text-sm font-semibold leading-tight">Your Business</p><p class="flex items-center gap-1.5 text-[11px] text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>AI receptionist &bull; Online 24/7</p></div>
-                    <button type="button" id="pvClose" class="grid h-7 w-7 place-items-center rounded-full text-slate-400 hover:bg-white/10 hover:text-white" aria-label="Close chat"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-                  </div>
-                  <div id="pvLog" class="h-[150px] space-y-2 overflow-y-auto p-3 text-[13px] leading-snug sm:h-[190px]" aria-live="polite"></div>
-                  <div id="pvChips" class="flex flex-wrap gap-1.5 px-3 pb-2"></div>
-                  <form id="pvForm" class="flex items-center gap-2 border-t border-white/10 p-2.5" autocomplete="off">
-                    <label for="pvInput" class="sr-only">Type a message</label>
-                    <input id="pvInput" type="text" maxlength="120" class="min-w-0 flex-1 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-[13px] text-white placeholder-slate-500 focus:border-cyan-300 focus:outline-none" placeholder="Type a message…" />
-                    <button type="submit" class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-[#04060c]" style="background:linear-gradient(135deg,#22e5ff,#8b5cf6)" aria-label="Send"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg></button>
-                  </form>
-                  <p class="pb-2 text-center text-[10px] text-slate-500">Powered by AIBookingDesk</p>
-                </div>
-                <button id="pvBubble" type="button" aria-expanded="false" aria-label="Open AI receptionist chat" class="relative grid h-16 w-16 place-items-center rounded-full text-[#04060c]" style="background:linear-gradient(135deg,#22e5ff,#8b5cf6);box-shadow:0 10px 40px -6px rgba(139,92,246,.75)">
-                  <span class="absolute inset-0 rounded-full bg-cyan-300/40 animate-ping" aria-hidden="true"></span>
-                  <svg class="relative h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.6-.8L3 21l1.9-5.3A8.4 8.4 0 1 1 21 11.5z" /></svg>
-                  <span class="absolute -right-0.5 -top-0.5 h-4 w-4 rounded-full border-2 border-white bg-emerald-400" aria-hidden="true"></span>
-                </button>
-              </div>
-            </div>
-          </div>
-          <p class="mt-3 text-center text-xs text-slate-500">Simulated preview &mdash; we don't load or change your real website. Click the bubble to try the chat.</p>
-          <div class="mt-6 flex flex-col items-center justify-center gap-3 text-center sm:flex-row">
-            <p class="text-slate-300">Love it? We'll have it live on your site within 24 hours.</p>
-            <button type="button" data-open-modal class="btn-primary">Start 14-Day Free Trial</button>
-          </div>
+        <div class="preview-widget">
+          <p class="ui" style="margin:0 0 6px;"><strong id="widget-name">Northside Plumbing</strong> &middot; After-hours desk</p>
+          <p class="ui" style="margin:0;font-size:0.92rem;">Office hours have ended. Leave your service need and preferred day to hold the next open slot.</p>
         </div>
       </div>
     </section>
 
-    <!-- ===================== HOW IT WORKS ===================== -->
-    <section id="how" class="scroll-mt-24 py-20">
-      <div class="mx-auto max-w-7xl px-5">
-        <div class="mx-auto max-w-2xl text-center reveal">
-          <p class="text-sm font-semibold text-neon">How it works</p>
-          <h2 class="font-display mt-2 text-3xl sm:text-5xl font-bold tracking-tight">Live in minutes, not months.</h2>
-          <p class="mt-4 text-slate-300">Three simple steps and your AI receptionist is on the desk.</p>
-        </div>
-
-        <div class="mt-14 grid gap-6 md:grid-cols-3">
-          <article class="glass relative rounded-3xl p-7 reveal">
-            <span class="font-display absolute right-6 top-5 text-6xl font-bold text-white/[0.06]">01</span>
-            <div class="grid h-14 w-14 place-items-center rounded-2xl border border-cyan-300/30 bg-cyan-300/10 text-neon">
-              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3" /><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4" /></svg>
-            </div>
-            <h3 class="font-display mt-6 text-xl font-semibold">Connect your calendar</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-300">Link the calendar you already use. Your assistant sees real availability and only offers slots that are actually open.</p>
-          </article>
-          <article class="glass relative rounded-3xl p-7 reveal">
-            <span class="font-display absolute right-6 top-5 text-6xl font-bold text-white/[0.06]">02</span>
-            <div class="grid h-14 w-14 place-items-center rounded-2xl border border-violet-300/30 bg-violet-300/10 text-violet-300">
-              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4L12 3zM19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14z" /></svg>
-            </div>
-            <h3 class="font-display mt-6 text-xl font-semibold">Train on your FAQs in 5 minutes</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-300">Paste your services, prices, hours and policies. Your AI learns your business and answers like a well-trained front-desk pro.</p>
-          </article>
-          <article class="glass relative rounded-3xl p-7 reveal">
-            <span class="font-display absolute right-6 top-5 text-6xl font-bold text-white/[0.06]">03</span>
-            <div class="grid h-14 w-14 place-items-center rounded-2xl border border-emerald-300/30 bg-emerald-300/10 text-emerald-300">
-              <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.6-.8L3 21l1.9-5.3A8.4 8.4 0 1 1 21 11.5z" /><path d="M9 11l2 2 4-4" /></svg>
-            </div>
-            <h3 class="font-display mt-6 text-xl font-semibold">Capture leads 24/7 on web &amp; WhatsApp</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-300">Add one snippet to your site and connect WhatsApp. Every inquiry gets an instant reply, and booked leads land in your inbox.</p>
-          </article>
-        </div>
+    <section id="after-hours">
+      <h2>What happens at 8:30 PM on a Tuesday</h2>
+      <p class="lead">Switch between voicemail-only handling and an automated booking desk.</p>
+      <div class="tabs">
+        <button type="button" class="secondary" id="mode-without" aria-selected="true">Without automated desk</button>
+        <button type="button" class="secondary" id="mode-with" aria-selected="false">With automated desk</button>
+      </div>
+      <div class="panel">
+        <p id="scenario-text" style="margin:0;"></p>
       </div>
     </section>
 
-    <!-- ===================== BEFORE vs AFTER (8:30 PM) ===================== -->
-    <section id="scenario" class="scroll-mt-24 py-20">
-      <div class="mx-auto max-w-6xl px-5">
-        <div class="mx-auto max-w-2xl text-center reveal">
-          <p class="text-sm font-semibold text-neon">Before vs. after</p>
-          <h2 class="font-display mt-2 text-3xl font-bold tracking-tight sm:text-5xl">It's 8:30 PM. Your office is closed.</h2>
-          <p class="mt-4 text-slate-300">A new customer wants to book right now. Flip the switch and watch what happens next.</p>
+    <section id="calculator">
+      <h2>Missed-inquiry revenue calculator</h2>
+      <p class="lead">
+        Drag either slider to estimate revenue from inquiries that arrive after closing.
+        Defaults assume 35% of missed inquiries become booked jobs across 4.33 weeks per month.
+      </p>
+      <div class="panel">
+                <label for="ticket">Average job value: <strong id="ticket-val">$400</strong></label>
+        <input id="ticket" type="range" min="100" max="1000" step="10" value="400" />
+
+        <label for="weekly">Missed inquiries per week: <strong id="weekly-val">10</strong></label>
+        <input id="weekly" type="range" min="1" max="50" step="1" value="10" />
+
+        <div class="stats">
+          <div class="stat ui">
+            Estimated monthly revenue
+            <strong id="monthly-rev">$6,062</strong>
+          </div>
+          <div class="stat ui">
+            Estimated yearly revenue
+            <strong id="yearly-rev">$72,744</strong>
+          </div>
+          <div class="stat ui">
+            Missed inquiries / month
+            <strong id="monthly-missed">43.3</strong>
+          </div>
+          <div class="stat ui">
+            Extra bookings / month
+            <strong id="extra-bookings">15.15</strong>
+          </div>
         </div>
 
-        <div id="scCard" class="glass glass-glow reveal mt-10 rounded-3xl p-4 sm:p-8">
-          <div class="flex justify-center">
-            <div id="scToggle" role="tablist" aria-label="Compare outcomes" class="inline-flex max-w-full rounded-full border border-white/10 bg-black/30 p-1">
-              <button type="button" role="tab" data-sc="without" aria-selected="true" class="sc-tab">Without AIBookingDesk</button>
-              <button type="button" role="tab" data-sc="with" aria-selected="false" class="sc-tab">With AIBookingDesk</button>
-            </div>
-          </div>
-
-          <div class="mt-8 grid gap-6 lg:grid-cols-5">
-            <div class="rounded-2xl border border-white/10 bg-black/30 p-4 sm:p-5 lg:col-span-3">
-              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-                <div class="flex items-center gap-3">
-                  <span class="text-2xl" aria-hidden="true">&#127769;</span>
-                  <div><p class="font-display text-2xl font-bold leading-none">8:30 PM</p><p class="mt-1 text-xs text-slate-400">Tuesday evening</p></div>
-                </div>
-                <span id="scPill" class="inline-flex items-center gap-2 rounded-full border border-rose-400/30 bg-rose-400/10 px-3 py-1 text-xs font-semibold text-rose-300">After hours &bull; Office closed</span>
-                <button id="scReplay" type="button" class="chip">&#8635; Replay</button>
-              </div>
-              <ol id="scTimeline" class="mt-4 min-h-[360px] space-y-3" aria-live="polite"></ol>
-            </div>
-            <div id="scOutcome" class="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-6 opacity-0 transition-opacity duration-500 lg:col-span-2"></div>
-          </div>
-        </div>
+        <p style="margin-bottom:0;">
+          Worked example: at a $400 average ticket and 10 missed inquiries per week, a business
+          misses 43.3 inquiries per month (10 &times; 4.33). Converting 35% yields 15.15 extra
+          bookings, or $6,062 per month ($72,744 per year) before labor, supplies, and taxes.
+        </p>
       </div>
     </section>
 
-    <!-- ===================== ROI CALCULATOR ===================== -->
-    <section id="roi" class="scroll-mt-24 py-20">
-      <div class="mx-auto max-w-6xl px-5">
-        <div class="mx-auto max-w-2xl text-center reveal">
-          <p class="text-sm font-semibold text-neon">ROI calculator</p>
-          <h2 class="font-display mt-2 text-3xl sm:text-5xl font-bold tracking-tight">What are missed inquiries costing you?</h2>
-          <p class="mt-4 text-slate-300">Drag the sliders to estimate the monthly revenue AIBookingDesk could recover.</p>
-        </div>
+    <section id="guides">
+      <h2>After-hours guides &amp; copy-paste WhatsApp templates</h2>
+      <p class="lead">
+        Paste these away messages into WhatsApp Business, Google Business chat, or contact form replies.
+      </p>
 
-        <div class="glass glass-glow mt-12 grid gap-8 rounded-3xl p-6 sm:p-10 lg:grid-cols-2 reveal">
-          <div class="space-y-9">
-            <div>
-              <div class="flex items-baseline justify-between">
-                <label for="jobValue" class="font-medium">Average job value</label>
-                <output id="jobValueOut" for="jobValue" class="font-display text-2xl font-bold text-neon">$400</output>
-              </div>
-              <input id="jobValue" type="range" min="100" max="1000" step="25" value="400" class="mt-4" />
-              <div class="mt-2 flex justify-between text-xs text-slate-500"><span id="rangeMin">$100</span><span id="rangeMax">$1,000</span></div>
-            </div>
-            <div>
-              <div class="flex items-baseline justify-between">
-                <label for="missed" class="font-medium">Missed inquiries per week</label>
-                <output id="missedOut" for="missed" class="font-display text-2xl font-bold text-violet-300">10</output>
-              </div>
-              <input id="missed" type="range" min="1" max="50" step="1" value="10" class="mt-4" />
-              <div class="mt-2 flex justify-between text-xs text-slate-500"><span>1</span><span>50</span></div>
-            </div>
-            <p class="text-xs leading-relaxed text-slate-500">Estimate assumes AIBookingDesk converts about 35% of otherwise-missed inquiries into booked jobs and 4.33 weeks per month. Amounts are shown in your selected currency at approximate rates. Your results will vary.</p>
-          </div>
+      <article class="guide-block">
+        <h3>Dental practices</h3>
+        <p>
+          Keep routine cleanings open for next-day booking, and point severe swelling or trauma
+          to your emergency line.
+        </p>
+        <pre class="template-box" id="tpl-dental">Thanks for messaging our dental desk. We are closed right now and reopen at 8:30 AM. Reply with your full name, whether you need a cleaning or an exam, and morning or afternoon preference so we can hold a slot. For severe swelling or trauma, call our emergency line directly.</pre>
+        <button type="button" class="secondary copy-btn" data-copy="tpl-dental">Copy dental template</button>
+      </article>
 
-          <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-black/30 p-6 sm:p-8">
-            <div>
-              <p class="text-sm text-slate-400">Estimated revenue recovered every month</p>
-              <p id="roiMonthly" data-v="0" class="font-display gradient-text mt-2 text-5xl sm:text-6xl font-bold tracking-tight">$0</p>
-              <p class="mt-1 text-sm text-slate-400">&asymp; <span id="roiAnnual" data-v="0" class="font-semibold text-slate-200">$0</span> per year</p>
-            </div>
-            <div class="mt-8 grid grid-cols-3 gap-3 text-center">
-              <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
-                <p id="roiLost" class="font-display text-xl font-bold">0</p>
-                <p class="mt-1 text-[11px] leading-tight text-slate-400">missed inquiries / month</p>
-              </div>
-              <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
-                <p id="roiBookings" class="font-display text-xl font-bold text-emerald-300">0</p>
-                <p class="mt-1 text-[11px] leading-tight text-slate-400">extra bookings / month</p>
-              </div>
-              <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
-                <p id="roiMult" class="font-display text-xl font-bold text-violet-300">0&times;</p>
-                <p class="mt-1 text-[11px] leading-tight text-slate-400">return on Growth plan</p>
-              </div>
-            </div>
-            <button type="button" data-open-modal class="btn-primary mt-8 w-full">Start 14-Day Free Trial</button>
-          </div>
-        </div>
-      </div>
+      <article class="guide-block">
+        <h3>Veterinary clinics</h3>
+        <p>
+          Tell overnight pet owners right away whether symptoms can wait and list the nearest
+          24-hour hospital.
+        </p>
+        <pre class="template-box" id="tpl-vet">Thanks for reaching out. Our clinic is closed until 8:00 AM. For routine checkups or vaccines, reply with your pet's name, species, and preferred day. If your pet has trouble breathing, repeated vomiting, or an injury, go directly to the nearest 24-hour emergency animal hospital.</pre>
+        <button type="button" class="secondary copy-btn" data-copy="tpl-vet">Copy veterinary template</button>
+      </article>
+
+      <article class="guide-block">
+        <h3>Home contractors (plumbing, electrical, HVAC)</h3>
+        <p>
+          Collect three intake details immediately so morning dispatch can quote or route on
+          first read.
+        </p>
+        <pre class="template-box" id="tpl-contractor">We received your message after hours. To reserve the first open dispatch window tomorrow, reply with: (1) your postal code, (2) a short description of the issue, and (3) whether water or power is shut off.</pre>
+        <button type="button" class="secondary copy-btn" data-copy="tpl-contractor">Copy contractor template</button>
+      </article>
+
+      <article class="guide-block">
+        <h3>Auto repair shops</h3>
+        <p>
+          Separate quick inspections from half-day diagnostics and mention any overnight key drop
+          box.
+        </p>
+        <pre class="template-box" id="tpl-auto">Thanks for messaging the service desk. We open at 8:30 AM. Reply with your car make, model, year, and warning light or symptom. Overnight key drop-off is open next to bay 1—place keys in an envelope with your phone number.</pre>
+        <button type="button" class="secondary copy-btn" data-copy="tpl-auto">Copy auto template</button>
+      </article>
     </section>
 
-    <!-- ===================== PRICING ===================== -->
-    <section id="pricing" class="scroll-mt-24 py-20">
-      <div class="mx-auto max-w-5xl px-5">
-        <div class="mx-auto max-w-2xl text-center reveal">
-          <p class="text-sm font-semibold text-neon">Simple pricing</p>
-          <h2 class="font-display mt-2 text-3xl sm:text-5xl font-bold tracking-tight">One missed booking pays for it.</h2>
-          <p class="mt-4 text-slate-300">Two plans. Every plan starts with a 14-day free trial.</p>
-        </div>
-
-        <div class="mt-14 grid gap-6 md:grid-cols-2 items-stretch">
-          <article class="glass flex flex-col rounded-3xl p-8 reveal">
-            <h3 class="font-display text-xl font-semibold">Starter</h3>
-            <p class="mt-1 text-sm text-slate-400">For single-location businesses getting started.</p>
-            <p class="mt-6 flex flex-wrap items-end gap-x-2"><span class="font-display text-5xl font-bold" data-price="founding">$99</span><span class="pb-1.5 text-slate-400">/mo</span><span class="pb-2 text-base text-slate-500 line-through" data-price="starter">$199</span></p>
-            <p class="mt-3 inline-block self-start rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">Founding Member price &mdash; 50% off, locked in</p>
-            <ul class="mt-6 flex-1 space-y-3 text-sm text-slate-200">
-              <li class="flex gap-3"><span class="text-neon">&#10003;</span>AI receptionist on your website chat</li>
-              <li class="flex gap-3"><span class="text-neon">&#10003;</span>Calendar connection &amp; instant booking</li>
-              <li class="flex gap-3"><span class="text-neon">&#10003;</span>Trained on your business FAQs</li>
-              <li class="flex gap-3"><span class="text-neon">&#10003;</span>Email alerts for every new lead</li>
-            </ul>
-            <button type="button" data-open-modal data-plan="Starter" class="btn-ghost mt-8 w-full">Start 14-Day Free Trial</button>
-          </article>
-
-          <article class="glass glass-glow relative flex flex-col rounded-3xl p-8 reveal">
-            <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-neon to-volt px-4 py-1 text-xs font-bold text-black">MOST POPULAR</span>
-            <h3 class="font-display text-xl font-semibold">Growth</h3>
-            <p class="mt-1 text-sm text-slate-400">For busy teams that want every channel covered.</p>
-            <p class="mt-6 flex items-end gap-1"><span class="font-display gradient-text text-5xl font-bold" data-price="growth">$349</span><span class="pb-1.5 text-slate-400">/mo</span></p>
-            <ul class="mt-6 flex-1 space-y-3 text-sm text-slate-200">
-              <li class="flex gap-3"><span class="text-neon">&#10003;</span>Everything in Starter</li>
-              <li class="flex gap-3"><span class="text-neon">&#10003;</span>WhatsApp lead capture &amp; booking</li>
-              <li class="flex gap-3"><span class="text-neon">&#10003;</span>Multiple calendars &amp; team members</li>
-              <li class="flex gap-3"><span class="text-neon">&#10003;</span>Automated confirmations &amp; reminders</li>
-              <li class="flex gap-3"><span class="text-neon">&#10003;</span>Priority support</li>
-            </ul>
-            <button type="button" data-open-modal data-plan="Growth" class="btn-primary mt-8 w-full">Start 14-Day Free Trial</button>
-          </article>
-        </div>
-
-        <!-- Trust strip (pricing) -->
-        <ul class="reveal mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Setup, compatibility, privacy and guarantee">
-          <li class="glass flex items-start gap-3 rounded-2xl px-4 py-3 text-left">
-            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-cyan-300/30 bg-cyan-300/10 text-neon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" /></svg></span>
-            <span class="min-w-0"><span class="block text-[13px] font-semibold leading-snug text-white">24-Hour Done-For-You Setup</span><span class="mt-0.5 block text-xs leading-snug text-slate-400">We build and launch it for you</span></span>
-          </li>
-          <li class="glass flex items-start gap-3 rounded-2xl px-4 py-3 text-left">
-            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-violet-300/30 bg-violet-300/10 text-violet-300"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3" /><path d="M16 2v4M8 2v4M3 10h18" /></svg></span>
-            <span class="min-w-0"><span class="block text-[13px] font-semibold leading-snug text-white">Works with Google, Outlook &amp; Apple Calendar</span><span class="mt-0.5 block text-xs leading-snug text-slate-400">Use the calendar you already have</span></span>
-          </li>
-          <li class="glass flex items-start gap-3 rounded-2xl px-4 py-3 text-left">
-            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-cyan-300/30 bg-cyan-300/10 text-neon"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" /><path d="M9 12l2 2 4-4" /></svg></span>
-            <span class="min-w-0"><span class="block text-[13px] font-semibold leading-snug text-white">GDPR &amp; Data-Safe</span><span class="mt-0.5 block text-xs leading-snug text-slate-400">Privacy-first handling of customer data</span></span>
-          </li>
-          <li class="flex items-start gap-3 rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.07] px-4 py-3 text-left">
-            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-emerald-300/30 bg-emerald-300/10 text-emerald-300"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8 12.5l3 3 5-6" /></svg></span>
-            <span class="min-w-0"><span class="block text-[13px] font-semibold leading-snug text-white">3-Appointment Trial Guarantee</span><span class="mt-0.5 block text-xs leading-snug text-emerald-200">Pay <span data-zero>$0</span> if it doesn't book</span></span>
-          </li>
-        </ul>
+    <section id="support">
+      <h2>Support this free tool</h2>
+      <p class="lead">
+        Every demo, widget preview, template, and calculator on AIBookingDesk is free to use
+        with no account or subscription. If the page saved you time, you can leave an optional
+        tip to help cover domain and hosting costs.
+      </p>
+      <div class="actions">
+                <a class="btn btn-ghost" href="https://paypal.me/HamzaKono" target="_blank" rel="noopener noreferrer">
+          Leave an optional PayPal tip
+        </a>
       </div>
+      <p class="note">Donations are voluntary and do not unlock extra features.</p>
     </section>
 
-    <!-- ===================== FINAL CTA ===================== -->
-    <section class="py-20">
-      <div class="mx-auto max-w-4xl px-5">
-        <div class="glass glass-glow rounded-3xl px-6 py-14 text-center sm:px-12 reveal">
-          <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight">Your next customer is messaging <span class="gradient-text">right now.</span></h2>
-          <p class="mx-auto mt-4 max-w-xl text-slate-300">Put an AI receptionist on the desk tonight. It answers at 2&nbsp;a.m. as fast as it does at 2&nbsp;p.m.</p>
-          <button type="button" data-open-modal class="btn-primary mt-8 text-base">Start 14-Day Free Trial</button>
+    <section id="about">
+      <h2>About, Contact &amp; Policies</h2>
+      <div class="policy-grid">
+        <div>
+          <h3>About AIBookingDesk</h3>
+          <p>
+            AIBookingDesk is a free educational resource built to help independent clinics,
+            trades, and repair shops test after-hours booking scripts, copy auto-reply
+            messages, and estimate the cost of missed inquiries without signing up for software.
+          </p>
+        </div>
+        <div id="contact">
+          <h3>Contact</h3>
+          <p>
+            Questions or template suggestions can be sent to
+            <a href="mailto:hello@aibookingdesk.com">hello@aibookingdesk.com</a>.
+          </p>
+        </div>
+        <div id="privacy">
+          <h3>Privacy Policy</h3>
+          <p>
+            Demo chat messages, preview business names, and calculator slider values run inside
+            your browser and are not saved as real customer appointments. Third-party vendors,
+            including Google, may use cookies to serve ads based on prior visits to this site or
+            other websites; visitors can manage personalized ad settings in their Google Account
+            or browser controls.
+          </p>
+        </div>
+        <div id="terms">
+          <h3>Terms of Use</h3>
+          <p>
+            All conversations on this page are simulations and revenue projections are rough
+            estimates for planning only. Do not enter private patient records, payment card
+            numbers, or sensitive personal data into the demo chat box.
+          </p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-white/10 py-10">
-    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 text-sm text-slate-500 sm:flex-row">
-      <p>&copy; <span id="year">2026</span> AIBookingDesk.com. All rights reserved.</p>
-      <div class="flex gap-6"><a href="#" class="hover:text-slate-300">Privacy</a><a href="#" class="hover:text-slate-300">Terms</a><a href="#top" class="hover:text-slate-300">Back to top &uarr;</a></div>
-    </div>
+  <footer class="wrap row" style="justify-content:space-between;">
+    <span>&copy; 2026 AIBookingDesk.com</span>
+    <nav aria-label="Footer navigation">
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#terms">Terms</a>
+      <a href="#top">Back to top</a>
+    </nav>
   </footer>
 
-  <!-- ===================== LEAD CAPTURE MODAL ===================== -->
-  <div id="leadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
-    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" data-close-modal></div>
-    <div class="glass glass-glow relative w-full max-w-md max-h-[92vh] overflow-y-auto rounded-3xl p-6 sm:p-8" style="background: linear-gradient(180deg, rgba(16,22,48,.96), rgba(8,12,28,.96));">
-      <button type="button" data-close-modal class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-white/10 text-slate-300 hover:bg-white/10" aria-label="Close dialog">
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
-      </button>
-
-      <div id="leadFormWrap">
-        <div class="flex items-center gap-3">
-          <svg viewBox="0 0 100 100" class="h-11 w-11" aria-hidden="true"><use href="#bot-face" /></svg>
-          <div>
-            <h2 id="modalTitle" class="font-display text-xl font-bold leading-tight">Start your 14-day free trial</h2>
-            <p class="text-xs text-slate-400">Tell us about your business &mdash; then pick how you'd like to start.</p>
-          </div>
-        </div>
-
-        <div class="mt-5 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-2.5 text-xs leading-relaxed text-emerald-200">
-          &#128640; <strong>Founding Member Offer:</strong> lock in 50% off (<span data-price="founding">$99</span>/mo) &mdash; first 10 businesses only.
-        </div>
-
-        <form id="leadForm" class="mt-5 space-y-4" novalidate>
-          <input type="hidden" name="plan" id="f-plan" value="Not selected" />
-          <div class="absolute -left-[9999px]" aria-hidden="true"><label>Leave empty<input type="text" name="company_url" id="f-hp" tabindex="-1" autocomplete="off" /></label></div>
-
-          <div>
-            <label for="f-business" class="mb-1.5 block text-sm font-medium">Business name</label>
-            <input id="f-business" name="business" type="text" class="field" placeholder="BrightSmile Dental" autocomplete="organization" />
-            <p class="err-msg mt-1 hidden text-xs text-rose-400"></p>
-          </div>
-          <div>
-            <label for="f-website" class="mb-1.5 block text-sm font-medium">Website</label>
-            <input id="f-website" name="website" type="text" inputmode="url" class="field" placeholder="www.yourbusiness.com" autocomplete="url" />
-            <p class="err-msg mt-1 hidden text-xs text-rose-400"></p>
-          </div>
-          <div>
-            <label for="f-email" class="mb-1.5 block text-sm font-medium">Work email</label>
-            <input id="f-email" name="email" type="email" class="field" placeholder="you@yourbusiness.com" autocomplete="email" />
-            <p class="err-msg mt-1 hidden text-xs text-rose-400"></p>
-          </div>
-          <div>
-            <label for="f-phone" class="mb-1.5 block text-sm font-medium">Phone / WhatsApp</label>
-            <input id="f-phone" name="phone" type="tel" class="field" placeholder="+1 555 123 4567" autocomplete="tel" />
-            <p class="err-msg mt-1 hidden text-xs text-rose-400"></p>
-          </div>
-          <p id="formError" class="hidden rounded-lg border border-rose-400/30 bg-rose-400/10 px-3 py-2 text-sm text-rose-300"></p>
-          <button id="btnTrial" type="button" class="btn-primary w-full">Start Instant 14-Day Free Trial</button>
-          <div class="flex items-center gap-3 text-[11px] uppercase tracking-widest text-slate-500" aria-hidden="true"><span class="h-px flex-1 bg-white/10"></span>or<span class="h-px flex-1 bg-white/10"></span></div>
-          <button id="btnDemo" type="submit" class="btn-ghost w-full">Request Free Custom Demo</button>
-          <p class="text-center text-[11px] leading-relaxed text-slate-500">The instant trial opens checkout in a new tab. For a custom demo we'll email you to book a walkthrough. We only use your details to set up your trial or demo.</p>
-        </form>
-      </div>
-
-      <div id="leadSuccess" class="hidden py-6 text-center">
-        <div class="mx-auto grid h-16 w-16 place-items-center rounded-full border border-emerald-400/40 bg-emerald-400/10 text-emerald-300">
-          <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7" /></svg>
-        </div>
-        <h2 id="successTitle" class="font-display mt-5 text-2xl font-bold">You're on the list!</h2>
-        <p id="successText" class="mt-2 text-sm text-slate-300">Thanks &mdash; we'll email you next steps to start your trial.</p>
-        <p id="checkoutHelp" class="mt-3 hidden text-xs text-slate-400">Nothing opened? <a id="checkoutFallback" href="#" target="_blank" rel="noopener noreferrer" class="font-semibold text-neon underline underline-offset-2">Open checkout</a></p>
-        <button type="button" data-close-modal class="btn-ghost mt-7">Close</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-  (function () {
-    'use strict';
-    var $ = function (s, r) { return (r || document).querySelector(s); };
-    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    /* ------------------------------------------------------------------
-       CONFIG — to collect real leads, paste a form endpoint here
-       (e.g. Formspree, Getform, Make/Zapier webhook). Leave '' to simulate.
-    ------------------------------------------------------------------ */
-    var FORM_ENDPOINT = '';
-
-    /* "Start Instant 14-Day Free Trial" opens this link in a new tab.
-       Paste your Gumroad product link, e.g. 'https://yourname.gumroad.com/l/aibookingdesk'.
-       Leave '' and the button falls back to a normal lead capture (no checkout opens). */
-    var GUMROAD_CHECKOUT_URL = '';
-
-    $('#year').textContent = new Date().getFullYear();
-
-    /* ---------------- Scroll reveal ---------------- */
-    (function () {
-      var els = $$('.reveal');
-      if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-      }, { threshold: 0.12 });
-      els.forEach(function (e) { io.observe(e); });
-      // safety net: never leave content hidden
-      setTimeout(function () { els.forEach(function (e) { e.classList.add('in'); }); }, 2500);
-    })();
-
-    /* ================================================================
-       CURRENCY — shared by the nav switcher, pricing cards, ROI calculator
-       and demo price lists. Pricing uses hand-set local price points;
-       demo prices and ROI conversions use the approximate rates below.
-    ================================================================ */
-    var CURRENCIES = {
-      USD: { sym: '$',  rate: 1,    starter: 199, growth: 349, founding: 99,  roiMin: 100, roiMax: 1000 },
-      GBP: { sym: '£',  rate: 0.79, starter: 159, growth: 279, founding: 79,  roiMin: 75,  roiMax: 800 },
-      EUR: { sym: '€',  rate: 0.92, starter: 189, growth: 329, founding: 95,  roiMin: 100, roiMax: 900 },
-      AUD: { sym: 'A$', rate: 1.52, starter: 299, growth: 529, founding: 149, roiMin: 150, roiMax: 1500 }
+    const demos = {
+      dental: {
+        business: "Harbor Dental Practice",
+        agent: "Hannah, front-desk assistant (sample)",
+        messages: [
+          { from: "user", text: "Do you have anything open Thursday morning for a cleaning?" },
+          { from: "bot", text: "Yes. Thursday at 9:30 AM and 11:00 AM are open. Share your name and phone number to hold one of those times." }
+        ],
+        reply: "Routine checkups and cleanings can be placed on the next open weekday morning. For severe swelling or trauma, call the listed emergency line."
+      },
+      vet: {
+        business: "Oakridge Veterinary Clinic",
+        agent: "Sam, reception assistant (sample)",
+        messages: [
+          { from: "user", text: "My dog needs a booster shot this week. Are you open Saturday?" },
+          { from: "bot", text: "Saturday vaccine slots are open at 10:15 AM and 11:45 AM. Which time works better for you?" }
+        ],
+        reply: "Routine exams and vaccinations book into open daytime slots. If your pet is having trouble breathing or repeated vomiting, go straight to the nearest 24-hour emergency hospital."
+      },
+      contractor: {
+        business: "Northside Plumbing",
+        agent: "Ben, dispatch assistant (sample)",
+        messages: [
+          { from: "user", text: "Kitchen sink trap is dripping tonight. Can someone come tomorrow?" },
+          { from: "bot", text: "We have an arrival window tomorrow between 8:00 AM and 10:00 AM. Please share your postal code to confirm coverage." }
+        ],
+        reply: "Send your postal code and whether the shutoff valve is closed so the morning crew arrives with the right fittings."
+      },
+      auto: {
+        business: "Westgate Auto Service",
+        agent: "Claire, service desk assistant (sample)",
+        messages: [
+          { from: "user", text: "Check-engine light came on driving home. Can I drop the car off early?" },
+          { from: "bot", text: "Yes. Use the key drop box by bay 1 tonight and we can run diagnostics starting at 8:30 AM." }
+        ],
+        reply: "Early key drop-off is available overnight; diagnostics run in order of arrival starting at 8:30 AM."
+      }
     };
-    var EU_REGIONS = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE'];
-    var Cur = { code: 'USD', subs: [] };
-    Cur.def = function () { return CURRENCIES[Cur.code]; };
-    Cur.fmt = function (n) { return Cur.def().sym + Math.round(n).toLocaleString('en-US'); };
-    Cur.money = function (usd) { // approximate local amount for demo price lists
-      var v = usd * Cur.def().rate, step = v >= 40 ? 5 : 1;
-      return Cur.def().sym + (Math.round(v / step) * step).toLocaleString('en-US');
+
+    const rates = {
+      USD: { symbol: "$", mult: 1 },
+      GBP: { symbol: "£", mult: 0.79 },
+      EUR: { symbol: "€", mult: 0.92 },
+      AUD: { symbol: "A$", mult: 1.52 }
     };
-    Cur.set = function (code, persist) {
-      if (!CURRENCIES[code]) return;
-      var prev = Cur.code; Cur.code = code;
-      if (persist) { try { localStorage.setItem('abd_currency', code); } catch (e) { /* ignore */ } }
-      var c = CURRENCIES[code];
-      $$('[data-price]').forEach(function (el) {
-        var v = c[el.getAttribute('data-price')];
-        if (typeof v === 'number') el.textContent = Cur.fmt(v);
-      });
-      $$('#currencySwitch [data-cur]').forEach(function (b) {
-        b.setAttribute('aria-pressed', b.getAttribute('data-cur') === code ? 'true' : 'false');
-      });
-      $$('[data-zero]').forEach(function (el) { el.textContent = Cur.fmt(0); });
-      Cur.subs.forEach(function (fn) { fn(prev); });
-    };
-    function detectCurrency() {
-      try { var saved = localStorage.getItem('abd_currency'); if (saved && CURRENCIES[saved]) return saved; } catch (e) { /* ignore */ }
-      var lang = navigator.language || 'en-US';
-      var parts = lang.split('-'), region = (parts[1] || '').toUpperCase(), base = parts[0].toLowerCase();
-      if (region === 'GB') return 'GBP';
-      if (region === 'AU') return 'AUD';
-      if (EU_REGIONS.indexOf(region) > -1) return 'EUR';
-      if (!region && ['de', 'fr', 'it', 'nl'].indexOf(base) > -1) return 'EUR';
-      return 'USD';
+
+    let activeIndustry = "dental";
+    let activeCurrency = "USD";
+
+    const chatLog = document.getElementById("chat-log");
+    const demoBusiness = document.getElementById("demo-business");
+    const demoAgent = document.getElementById("demo-agent");
+
+    function appendMessage(from, text) {
+      const div = document.createElement("div");
+      div.className = "msg " + from;
+      div.textContent = text;
+      chatLog.appendChild(div);
     }
-    (function () {
-      var sw = $('#currencySwitch'); if (!sw) return;
-      sw.addEventListener('click', function (e) {
-        var b = e.target.closest('[data-cur]'); if (b) Cur.set(b.getAttribute('data-cur'), true);
+
+    function loadIndustry(key) {
+      activeIndustry = key;
+      const item = demos[key];
+      demoBusiness.textContent = item.business;
+      demoAgent.textContent = item.agent;
+      chatLog.innerHTML = "";
+      item.messages.forEach((m) => appendMessage(m.from, m.text));
+            document.querySelectorAll("[data-industry]").forEach((btn) => {
+        btn.setAttribute("aria-selected", String(btn.dataset.industry === key));
       });
-    })();
+    }
 
-    /* ================================================================
-       LIVE AI RECEPTIONIST DEMO — multi-niche, fully simulated
-    ================================================================ */
-    (function () {
-      var log = $('#chatLog'), form = $('#chatForm'), input = $('#chatInput'), quick = $('#quickPrompts');
-      var tabs = $('#nicheTabs'), bizName = $('#bizName'), agentLine = $('#agentLine');
-      if (!log || !form || !input || !quick) return;
+    document.querySelectorAll("[data-industry]").forEach((btn) => {
+      btn.addEventListener("click", () => loadIndustry(btn.dataset.industry));
+    });
 
-      function fmtTime(h) { return (h % 12 || 12) + ':00 ' + (h >= 12 ? 'PM' : 'AM'); }
-      function windowLabel(h) { return fmtTime(h) + ' – ' + fmtTime(h + 2); }
+    document.getElementById("chat-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+      appendMessage("user", text);
+      appendMessage("bot", demos[activeIndustry].reply);
+      input.value = "";
+    });
 
-      /* ---- niche personas: services, pricing (USD base), hours, FAQ, quick prompts ---- */
-      var NICHES = {
-        dental: {
-          id: 'dental', business: 'BrightSmile Dental', agent: 'Ava', ref: 'BSD', dur: 1,
-          placeholder: 'Ask about services, hours, or booking…',
-          hours: { wd: [8, 17], sat: [9, 13], sun: null },
-          hoursText: '• Mon–Fri: 8:00 AM – 6:00 PM\n• Saturday: 9:00 AM – 2:00 PM\n• Sunday: closed',
-          hoursNote: 'Dental emergencies are triaged same-day whenever possible.',
-          services: [
-            { name: 'Check-up & Cleaning', price: 120, keys: /check|clean|exam|hygien/i },
-            { name: 'Teeth Whitening', price: 299, keys: /whiten|bleach/i },
-            { name: 'Invisalign Consultation', price: 0, keys: /invisalign|braces|align|straight/i },
-            { name: 'Emergency Visit', price: 95, keys: /emergenc|urgent|toothache|broken/i },
-            { name: 'Dental Implants Consult', price: 0, keys: /implant|missing/i }
-          ],
-          pricingNote: 'Final costs depend on your exam. Shall I book you in?',
-          address: '214 Maple Street, Suite 3, with free parking behind the building. (Demo address.)',
-          emRe: /emergenc|urgent|toothache|\bpain\b|swell|knocked out|broken tooth|bleeding/,
-          emergency: 'I’m sorry you’re in pain. We keep same-day slots for dental emergencies — say "book" and choose Emergency Visit. If you have facial swelling, trouble breathing or uncontrolled bleeding, please call your local emergency number right away.',
-          extra: {
-            re: /insur|delta|cigna|aetna|coverage|accept/,
-            answer: function () { return 'We work with most major PPO plans and verify your coverage before your visit. No insurance? Ask about our in-house membership plan. (Demo.)'; }
-          },
-          quick: [
-            { label: 'Services', q: 'What services do you offer?' },
-            { label: 'Opening hours', q: 'What are your hours?' },
-            { label: 'Insurance', q: 'Do you accept insurance?' },
-            { label: '🚨 Emergency', q: 'I have a toothache, it is urgent' },
-            { label: '📅 Book an appointment', q: "I'd like to book an appointment" }
-          ],
-          intro: "Hi! I'm Ava, the AI receptionist for BrightSmile Dental 👋 Ask me about services or hours — or I can book your appointment right here.",
-          bookAsk: "I'd love to get you booked in! What would you like to come in for?",
-          nameAsk: 'Who should I put the appointment under? Type your name below.'
-        },
-        vet: {
-          id: 'vet', business: 'PawCare Veterinary', agent: 'Milo', ref: 'PCV', dur: 1,
-          placeholder: 'Ask about vaccines, hours, or booking…',
-          hours: { wd: [8, 17], sat: [9, 13], sun: null },
-          hoursText: '• Mon–Fri: 8:00 AM – 6:00 PM\n• Saturday: 9:00 AM – 2:00 PM\n• Sunday: closed',
-          hoursNote: 'For after-hours emergencies we partner with a 24/7 emergency animal hospital.',
-          services: [
-            { name: 'Wellness Exam', price: 65, keys: /wellness|exam|check|annual/i },
-            { name: 'Vaccinations', price: 45, keys: /vaccin|shots?|rabies/i },
-            { name: 'Dental Cleaning', price: 320, keys: /dental|teeth|clean/i },
-            { name: 'Spay / Neuter', price: 250, keys: /spay|neuter|fix/i },
-            { name: 'Urgent Care Visit', price: 110, keys: /urgent|sick|emergenc|injur/i }
-          ],
-          pricingNote: 'Final costs depend on your pet’s size and needs. Shall I book you in?',
-          address: '88 Harbor Lane, with a separate cat-and-small-pet waiting area. (Demo address.)',
-          emRe: /emergenc|urgent|bleeding|poison|toxic|ate (chocolate|something)|choking|hit by|seizure|trouble breathing|can'?t breathe/,
-          emergency: 'I’m so sorry — if your pet is struggling to breathe, bleeding heavily, seizing, or may have eaten something toxic, please call us or your nearest emergency animal hospital immediately. For urgent but stable cases, say "book" and I’ll find the first urgent-care slot.',
-          extra: {
-            re: /vaccin|shots?|puppy|kitten|new pet|microchip/,
-            answer: function () { return 'Yes! Our puppy & kitten packages cover vaccines, deworming and a full nose-to-tail exam, and we also do microchipping. Please bring any previous records. Want me to book a first visit?'; }
-          },
-          quick: [
-            { label: 'Services', q: 'What services do you offer?' },
-            { label: 'Opening hours', q: 'What are your hours?' },
-            { label: 'Puppy & kitten', q: 'Do you do puppy vaccinations?' },
-            { label: '🚨 Emergency', q: 'My dog ate something toxic' },
-            { label: '📅 Book a visit', q: "I'd like to book a visit for my pet" }
-          ],
-          intro: "Hi! I'm Milo, the AI receptionist for PawCare Veterinary 🐾 Ask me about vaccines, exams or hours — or I can book a visit for your pet right now.",
-          bookAsk: "Let's get your pet seen! What do they need?",
-          nameAsk: "Who should I put the appointment under? Type your name (and your pet's name) below."
-        },
-        contractor: {
-          id: 'contractor', business: 'FlowFix Plumbing & HVAC', agent: 'Remy', ref: 'FFX', dur: 2, slotLabel: windowLabel,
-          placeholder: 'Describe the problem, ask about hours, or book…',
-          hours: { wd: [7, 15], sat: [8, 12], sun: null },
-          hoursText: '• Mon–Fri: 7:00 AM – 5:00 PM\n• Saturday: 8:00 AM – 2:00 PM\n• Emergency call-outs: 24/7',
-          hoursNote: 'Visits are booked as 2-hour arrival windows, and we text you when the technician is on the way.',
-          services: [
-            { name: 'Leak & Drain Repair', price: 129, keys: /leak|drain|pipe|clog|toilet|plumb/i },
-            { name: 'AC Tune-Up', price: 99, keys: /\bac\b|air con|a\/c|cooling|tune/i },
-            { name: 'Heating / Furnace Repair', price: 149, keys: /furnace|heat|boiler|hvac/i },
-            { name: 'Water Heater Install', price: null, keys: /water heater|hot water|install/i },
-            { name: 'Free Estimate', price: 0, keys: /estimate|quote/i }
-          ],
-          pricingNote: 'Call-out rates shown. You always get a written quote before any work starts.',
-          address: 'We cover the greater metro area within roughly 25 miles. (Demo service area.)',
-          emRe: /emergenc|urgent|asap|burst|flood|gas smell|smell gas|no heat|no hot water|sewage/,
-          emergency: 'If you smell gas, leave the property and call your gas emergency line or local emergency services first. For a burst pipe, shut off the main water valve if it’s safe to do so. We run a 24/7 emergency call-out — say "book" and I’ll find the earliest slot.',
-          extra: {
-            re: /quote|estimate|licens|insur|warrant/,
-            answer: function () { return 'Estimates are free for repairs and installs. Our technicians are licensed and insured, and all work carries a 12-month workmanship warranty. (Demo.) Want me to book a free estimate?'; }
-          },
-          quick: [
-            { label: 'Services', q: 'What services do you offer?' },
-            { label: 'Hours & areas', q: 'What are your hours?' },
-            { label: 'Free estimate', q: 'Can I get a free estimate?' },
-            { label: '🚨 Emergency', q: 'I have a burst pipe, it is urgent' },
-            { label: '📅 Book a visit', q: "I'd like to book a technician visit" }
-          ],
-          intro: "Hi! I'm Remy, the AI dispatcher for FlowFix Plumbing & HVAC 🔧 Tell me what's going on, or I can book a technician arrival window for you right now.",
-          bookAsk: 'Happy to get a technician to you! What do you need help with?',
-          nameAsk: 'Who should I put the booking under? Type your name below.'
-        },
-        auto: {
-          id: 'auto', business: 'TurboTune Auto Repair', agent: 'Cole', ref: 'TTA', dur: 1,
-          placeholder: 'Ask about services, hours, or booking…',
-          hours: { wd: [8, 16], sat: [8, 11], sun: null },
-          hoursText: '• Mon–Fri: 8:00 AM – 6:00 PM\n• Saturday: 8:00 AM – 12:00 PM\n• Sunday: closed',
-          hoursNote: 'Most services are completed the same day.',
-          services: [
-            { name: 'Oil Change', price: 69, keys: /oil/i },
-            { name: 'Brake Inspection', price: 0, keys: /brake/i },
-            { name: 'Full Diagnostic', price: 119, keys: /diagnos|check engine|warning light/i },
-            { name: 'Tire Rotation & Balance', price: 59, keys: /tire|tyre|rotation|balance/i },
-            { name: 'A/C Service', price: 149, keys: /\bac\b|a\/c|air con|cooling/i }
-          ],
-          pricingNote: 'Parts are extra where needed. You approve the quote before we start any work.',
-          address: '1290 Industrial Way, with free customer parking. (Demo address.)',
-          emRe: /emergenc|urgent|broke ?down|won'?t start|smoke|overheat|\btow\b|accident/,
-          emergency: 'If you’re stranded, or the car is unsafe to drive (smoke, overheating, brake failure), pull over somewhere safe and call roadside assistance or emergency services. If it’s still drivable, say "book" and I’ll find the earliest diagnostic slot.',
-          extra: {
-            re: /warrant|loaner|shuttle|how long|wait/,
-            answer: function () { return 'Most services are done same-day. We offer a free shuttle within 5 miles and a 12-month / 12,000-mile parts & labor warranty. (Demo.)'; }
-          },
-          quick: [
-            { label: 'Services', q: 'What services do you offer?' },
-            { label: 'Opening hours', q: 'What are your hours?' },
-            { label: 'Warranty & shuttle', q: 'Do you offer a warranty?' },
-            { label: '🚨 Breakdown', q: 'My car broke down and won\'t start' },
-            { label: '📅 Book a service', q: "I'd like to book a service" }
-          ],
-          intro: "Hi! I'm Cole, the AI service advisor for TurboTune Auto Repair 🚗 Ask me about services, prices or hours — or I can book your car in right now.",
-          bookAsk: "Let's get your car booked in! What does it need?",
-          nameAsk: 'Who should I put the booking under? Type your name below.'
-        }
-      };
+    document.getElementById("preview-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const raw = document.getElementById("biz-input").value.trim() || "Northside Plumbing";
+      const clean = raw.replace(/^https?:\/\//i, "");
+      const slug = clean.toLowerCase().replace(/[^a-z0-9]/g, "") || "northsideplumbing";
+      document.getElementById("preview-title").textContent = raw;
+      document.getElementById("widget-name").textContent = raw;
+      document.getElementById("preview-url").textContent = clean.includes(".") ? "https://" + clean : "https://www." + slug + ".example";
+    });
 
-      var N = NICHES.dental;
-      var state, gen = 0, chain = Promise.resolve();
-      function resetState() {
-        state = { step: 'idle', service: null, dateObj: null, hour: null, name: null };
-        input.placeholder = N.placeholder;
-      }
-      resetState();
+    const scenarioText = document.getElementById("scenario-text");
+    const modeWithout = document.getElementById("mode-without");
+    const modeWith = document.getElementById("mode-with");
 
-      /* ---- DOM helpers ---- */
-      function scroll() { log.scrollTop = log.scrollHeight; }
-      function mkRow(role) {
-        var r = document.createElement('div');
-        r.className = 'msg-in flex gap-2 ' + (role === 'user' ? 'justify-end' : 'justify-start');
-        return r;
-      }
-      function avatar() {
-        var a = document.createElement('div');
-        a.className = 'shrink-0';
-        a.innerHTML = '<svg viewBox="0 0 100 100" class="h-8 w-8" aria-hidden="true"><use href="#bot-face"/></svg>';
-        return a;
-      }
-      function userMsg(text) {
-        var r = mkRow('user'), b = document.createElement('div');
-        b.className = 'bubble-user max-w-[82%] px-3.5 py-2.5 text-sm leading-relaxed';
-        b.textContent = text;
-        r.appendChild(b); log.appendChild(r); scroll();
-      }
-      function addBot(content) {
-        var r = mkRow('bot'), b = document.createElement('div');
-        b.className = 'bubble-bot max-w-[88%] px-3.5 py-2.5 text-sm leading-relaxed';
-        if (typeof content === 'string') { b.textContent = content; b.style.whiteSpace = 'pre-line'; }
-        else { b.appendChild(content); }
-        r.appendChild(avatar()); r.appendChild(b); log.appendChild(r); scroll();
-      }
-      function typing() {
-        var r = mkRow('bot'), b = document.createElement('div');
-        b.className = 'bubble-bot flex items-center gap-1.5 px-4 py-3.5';
-        b.setAttribute('aria-label', N.agent + ' is typing');
-        b.innerHTML = '<span class="dot"></span><span class="dot"></span><span class="dot"></span>';
-        r.appendChild(avatar()); r.appendChild(b); log.appendChild(r); scroll();
-        return r;
-      }
-      // Bot replies are queued; switching niche bumps `gen`, which silently drops anything still pending.
-      function bot(content, delay) {
-        var g = gen;
-        chain = chain.then(function () {
-          if (g !== gen) return;
-          return new Promise(function (res) {
-            var t = typing();
-            setTimeout(function () {
-              if (t.parentNode) t.parentNode.removeChild(t);
-              if (g === gen) addBot(content);
-              res();
-            }, delay == null ? 650 : delay);
+    function setScenario(automated) {
+      modeWithout.setAttribute("aria-selected", String(!automated));
+      modeWith.setAttribute("aria-selected", String(automated));
+      scenarioText.textContent = automated
+        ? "8:30 PM: Visitor asks for an appointment, receives open morning slots right away, enters contact details, and leaves with a confirmed request waiting in your inbox."
+        : "8:30 PM: Visitor hits voicemail or a generic contact form with no open times shown, closes the tab, and messages the next local provider still answering.";
+    }
+
+    modeWithout.addEventListener("click", () => setScenario(false));
+    modeWith.addEventListener("click", () => setScenario(true));
+
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const text = document.getElementById(btn.dataset.copy).textContent;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => {
+            const prev = btn.textContent;
+            btn.textContent = "Copied";
+            setTimeout(() => { btn.textContent = prev; }, 1400);
           });
-        });
-        return chain;
-      }
-      function wrap(text, extra) {
-        var d = document.createElement('div');
-        var p = document.createElement('p'); p.textContent = text; d.appendChild(p);
-        if (extra) d.appendChild(extra);
-        return d;
-      }
-      function chipGroup(items, step, handler, cls) {
-        var g = document.createElement('div');
-        g.className = cls || 'mt-2.5 flex flex-wrap gap-2';
-        function stepOk() { return step === 'idle' ? (state.step === 'idle' || state.step === 'done') : state.step === step; }
-        items.forEach(function (it) {
-          var b = document.createElement('button');
-          b.type = 'button'; b.className = 'chip'; b.textContent = it.label;
-          b.addEventListener('click', function () {
-            if (g.getAttribute('data-locked') || !stepOk()) return;
-            g.setAttribute('data-locked', '1');
-            Array.prototype.forEach.call(g.children, function (c) { c.disabled = true; if (c !== b) c.classList.add('opacity-40'); });
-            b.classList.add('chip-on');
-            userMsg(it.label);
-            handler(it);
-          });
-          g.appendChild(b);
-        });
-        return g;
-      }
-
-      /* ---- availability model (deterministic demo data) ---- */
-      function hoursFor(d) { var w = d.getDay(); return w === 0 ? N.hours.sun : (w === 6 ? N.hours.sat : N.hours.wd); }
-      function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; } return Math.abs(h); }
-      function slotsFor(d, now) {
-        var hrs = hoursFor(d); if (!hrs) return [];
-        var key = N.id + d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
-        var same = d.toDateString() === now.toDateString(), out = [];
-        for (var h = hrs[0]; h <= hrs[1]; h++) {
-          if (same && h <= now.getHours()) continue;
-          if (hash(key + ':' + h) % 3 === 0) continue; // already booked
-          out.push(h);
-        }
-        return out;
-      }
-      function nextDays(n) {
-        var now = new Date(), list = [];
-        for (var i = 0; i < 21 && list.length < n; i++) {
-          var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-          if (slotsFor(d, now).length) list.push(d);
-        }
-        return list;
-      }
-      function fmtDate(d) { return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
-      function fmtLongDate(d) { return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); }
-      function slotText(h) { return N.slotLabel ? N.slotLabel(h) : fmtTime(h); }
-
-      /* ---- FAQ answers (prices follow the selected currency) ---- */
-      function priceText(s) {
-        if (s.price === 0) return 'Free';
-        if (s.price === null) return 'Quoted on-site';
-        return 'from ' + Cur.money(s.price);
-      }
-      function listServices() { return N.services.map(function (s) { return '• ' + s.name + ' — ' + priceText(s); }).join('\n'); }
-      function answer(it) {
-        switch (it) {
-          case 'greet': return "Hi there! I'm " + N.agent + ", the AI receptionist for " + N.business + ". I can answer questions and book you in right now.";
-          case 'hours': return "We're open:\n" + N.hoursText + (N.hoursNote ? '\n\n' + N.hoursNote : '');
-          case 'services': return "Here's what we offer:\n" + listServices() + '\n\nWant me to find you a time?';
-          case 'pricing': return "Here's a quick price guide (starting rates):\n" + listServices() + '\n\n' + N.pricingNote;
-          case 'extra': return N.extra.answer();
-          case 'location': return N.address;
-          case 'emergency': return N.emergency;
-          case 'human': return "Of course — I can pass your details to our front-desk team and they'll follow up. Want to book a slot first so you're guaranteed a spot?";
-          case 'thanks': return "You're very welcome! Anything else I can help with?";
-          case 'resched': return 'To change or cancel an existing booking, just reply with your name and I’ll flag it for the team. (Demo: nothing is stored.)';
-          default: return 'Good question! I can help with services, hours, pricing and booking. Try one of the quick prompts below, or say "book an appointment".';
-        }
-      }
-      function intent(text) {
-        var t = text.toLowerCase();
-        if (N.emRe.test(t)) return 'emergency';
-        if (/\b(book|booking|appointment|schedule|reserve|slot|availab\w*|come in)\b/.test(t)) return 'book';
-        if (/\bhours?\b|\bopen\b|\bclose[sd]?\b|when are you/.test(t)) return 'hours';
-        if (N.extra.re.test(t)) return 'extra';
-        if (/price|cost|how much|\bfees?\b|\brates?\b|charge/.test(t)) return 'pricing';
-        if (/service|offer|treat|what do you do|what can you/.test(t) || N.services.some(function (s) { return s.keys.test(t); })) return 'services';
-        if (/where|address|location|park|direction|area|near/.test(t)) return 'location';
-        if (/human|real person|speak|staff|talk to|call me/.test(t)) return 'human';
-        if (/cancel|resched/.test(t)) return 'resched';
-        if (/thank/.test(t)) return 'thanks';
-        if (/^(hi|hello|hey|good (morning|afternoon|evening))\b/.test(t)) return 'greet';
-        return 'fallback';
-      }
-
-      /* ---- booking flow ---- */
-      function startBooking() {
-        resetState(); state.step = 'service';
-        var g = chipGroup(N.services.map(function (s) { return { label: s.name, svc: s }; }), 'service', function (it) { pickService(it.svc); });
-        bot(wrap(N.bookAsk, g));
-      }
-      function pickService(svc) {
-        state.service = svc; state.step = 'date';
-        var days = nextDays(6);
-        var g = chipGroup(days.map(function (d) { return { label: fmtDate(d), date: d }; }), 'date', function (it) { pickDate(it.date); });
-        bot(wrap('Great choice — ' + svc.name + '. Which day works best?', g));
-      }
-      function pickDate(d) {
-        state.dateObj = d; state.step = 'time';
-        var slots = slotsFor(d, new Date());
-        var g = chipGroup(slots.map(function (h) { return { label: slotText(h), hour: h }; }), 'time', function (it) { pickTime(it.hour); });
-        bot(wrap('Here are the open ' + (N.slotLabel ? 'arrival windows' : 'times') + ' on ' + fmtLongDate(d) + ':', g));
-      }
-      function pickTime(h) {
-        state.hour = h; state.step = 'name';
-        input.placeholder = 'Type your full name…';
-        bot('Perfect — ' + slotText(h) + ' it is. ' + N.nameAsk);
-        setTimeout(function () { try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } }, 50);
-      }
-      function finishBooking(rawName) {
-        var name = rawName.replace(/[<>]/g, '').trim().slice(0, 40) || 'Guest';
-        state.name = name; state.step = 'done';
-        input.placeholder = N.placeholder;
-        var ref = N.ref + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
-        var snap = { biz: N.business, dur: N.dur, svc: state.service.name, d: state.dateObj, h: state.hour, label: slotText(state.hour), name: name, ref: ref };
-
-        var card = document.createElement('div');
-        card.innerHTML =
-          '<div class="flex items-center gap-2 font-semibold text-emerald-300"><span class="grid h-6 w-6 place-items-center rounded-full bg-emerald-400/20">&#10003;</span>Booking confirmed</div>' +
-          '<dl class="mt-3 space-y-1.5 text-[13px]">' +
-          '<div class="flex justify-between gap-4"><dt class="text-slate-400">Business</dt><dd class="text-right font-medium" data-f="biz"></dd></div>' +
-          '<div class="flex justify-between gap-4"><dt class="text-slate-400">Name</dt><dd class="text-right font-medium" data-f="name"></dd></div>' +
-          '<div class="flex justify-between gap-4"><dt class="text-slate-400">Service</dt><dd class="text-right font-medium" data-f="svc"></dd></div>' +
-          '<div class="flex justify-between gap-4"><dt class="text-slate-400">When</dt><dd class="text-right font-medium" data-f="when"></dd></div>' +
-          '<div class="flex justify-between gap-4"><dt class="text-slate-400">Reference</dt><dd class="text-right font-mono font-medium text-cyan-300" data-f="ref"></dd></div>' +
-          '</dl>';
-        card.querySelector('[data-f="biz"]').textContent = snap.biz;
-        card.querySelector('[data-f="name"]').textContent = snap.name;
-        card.querySelector('[data-f="svc"]').textContent = snap.svc;
-        card.querySelector('[data-f="when"]').textContent = fmtLongDate(snap.d) + ' · ' + snap.label;
-        card.querySelector('[data-f="ref"]').textContent = snap.ref;
-
-        var actions = document.createElement('div');
-        actions.className = 'mt-3 flex flex-wrap gap-2';
-        var ics = document.createElement('button'); ics.type = 'button'; ics.className = 'chip'; ics.textContent = '📅 Add to calendar';
-        ics.addEventListener('click', function () { downloadICS(snap); });
-        var again = document.createElement('button'); again.type = 'button'; again.className = 'chip'; again.textContent = 'Book another';
-        again.addEventListener('click', function () { if (state.step === 'done' || state.step === 'idle') { userMsg('Book another'); startBooking(); } });
-        actions.appendChild(ics); actions.appendChild(again);
-        card.appendChild(actions);
-        var note = document.createElement('p');
-        note.className = 'mt-2.5 text-[11px] text-slate-500';
-        note.textContent = 'A confirmation text and email would be sent instantly, and the slot is blocked on your real calendar. (Demo only.)';
-        card.appendChild(note);
-
-        bot('All set, ' + name.split(' ')[0] + '! 🎉', 500);
-        bot(card, 700);
-      }
-      function downloadICS(s) {
-        try {
-          var p = function (n) { return String(n).padStart(2, '0'); };
-          var ymd = s.d.getFullYear() + p(s.d.getMonth() + 1) + p(s.d.getDate());
-          var stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-          var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AIBookingDesk//Demo//EN', 'BEGIN:VEVENT',
-            'UID:' + s.ref + '@aibookingdesk.com', 'DTSTAMP:' + stamp,
-            'DTSTART:' + ymd + 'T' + p(s.h) + '0000', 'DTEND:' + ymd + 'T' + p(s.h + s.dur) + '0000',
-            'SUMMARY:' + (s.biz + ' - ' + s.svc).replace(/[,;]/g, ''), 'DESCRIPTION:Demo booking ' + s.ref, 'END:VEVENT', 'END:VCALENDAR'];
-          var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar' });
-          var a = document.createElement('a');
-          a.href = URL.createObjectURL(blob); a.download = 'appointment.ics';
-          document.body.appendChild(a); a.click(); document.body.removeChild(a);
-          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-        } catch (e) { /* ignore */ }
-      }
-
-      /* ---- message routing ---- */
-      function handle(text) {
-        var t = text.toLowerCase();
-        var cancelling = /^(cancel|stop|never ?mind|start over)$/.test(t.trim());
-        if (state.step === 'name') {
-          if (cancelling) { resetState(); bot('No problem — booking cancelled. Anything else I can help with?'); return; }
-          finishBooking(text); return;
-        }
-        if (state.step === 'service' || state.step === 'date' || state.step === 'time') {
-          if (cancelling) { resetState(); bot('No problem — booking cancelled. Anything else I can help with?'); return; }
-          if (state.step === 'service') {
-            for (var i = 0; i < N.services.length; i++) { if (N.services[i].keys.test(text)) { pickService(N.services[i]); return; } }
-          }
-          var it0 = intent(text);
-          if (it0 !== 'book' && it0 !== 'fallback') { bot(answer(it0)); }
-          bot('Whenever you’re ready, just pick an option above 👆 (or type “cancel”).', 450);
-          return;
-        }
-        var it = intent(text);
-        if (it === 'book') { startBooking(); return; }
-        bot(answer(it));
-        if (it === 'hours' || it === 'services' || it === 'extra' || it === 'pricing' || it === 'emergency') {
-          var g = chipGroup([{ label: '📅 Book now' }], 'idle', function () { startBooking(); }, 'flex flex-wrap gap-2');
-          bot(wrap('Would you like me to find you a time?', g), 500);
-        }
-      }
-      function send(raw) {
-        var text = (raw || '').trim().slice(0, 200);
-        if (!text) return;
-        userMsg(text);
-        handle(text);
-      }
-
-      /* ---- niche switching ---- */
-      function renderQuick() {
-        quick.innerHTML = '';
-        N.quick.forEach(function (q) {
-          var b = document.createElement('button');
-          b.type = 'button'; b.className = 'chip'; b.setAttribute('data-q', q.q); b.textContent = q.label;
-          quick.appendChild(b);
-        });
-      }
-      function setNiche(id, focusTab) {
-        if (!NICHES[id]) return;
-        gen++; chain = Promise.resolve();
-        N = NICHES[id];
-        log.innerHTML = ''; input.value = '';
-        resetState();
-        bizName.textContent = N.business;
-        agentLine.textContent = N.agent + ' • AI receptionist • replies instantly';
-        $$('[data-niche]', tabs).forEach(function (b) {
-          var on = b.getAttribute('data-niche') === id;
-          b.setAttribute('aria-selected', on ? 'true' : 'false');
-          b.setAttribute('tabindex', on ? '0' : '-1');
-          if (on && focusTab) b.focus();
-        });
-        renderQuick();
-        bot(N.intro, 600);
-      }
-      if (tabs) {
-        tabs.addEventListener('click', function (e) {
-          var b = e.target.closest('[data-niche]'); if (!b) return;
-          if (b.getAttribute('data-niche') !== N.id) setNiche(b.getAttribute('data-niche'), false);
-        });
-        tabs.addEventListener('keydown', function (e) {
-          var keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
-          if (!(e.key in keys)) return;
-          e.preventDefault();
-          var ids = Object.keys(NICHES), i = ids.indexOf(N.id);
-          setNiche(ids[(i + keys[e.key] + ids.length) % ids.length], true);
-        });
-      }
-
-      form.addEventListener('submit', function (e) { e.preventDefault(); var v = input.value; input.value = ''; send(v); });
-      quick.addEventListener('click', function (e) {
-        var b = e.target.closest('[data-q]'); if (!b) return;
-        if (state.step === 'name') { resetState(); }
-        send(b.getAttribute('data-q'));
-      });
-
-      setNiche('dental', false);
-    })();
-
-    /* ================================================================
-       ROI CALCULATOR (currency-aware)
-    ================================================================ */
-    (function () {
-      var jv = $('#jobValue'), ms = $('#missed');
-      if (!jv || !ms) return;
-      var CAPTURE = 0.35, WEEKS = 4.33;
-
-      function animate(el, to, fmt) {
-        var from = parseFloat(el.getAttribute('data-v')) || 0;
-        el.setAttribute('data-v', String(to));
-        if (reduceMotion) { el.textContent = fmt(to); return; }
-        if (el._raf) cancelAnimationFrame(el._raf);
-        var t0 = performance.now(), dur = 450;
-        (function step(t) {
-          var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-          el.textContent = fmt(from + (to - from) * e);
-          if (p < 1) el._raf = requestAnimationFrame(step);
-        })(t0);
-      }
-      function fill(inp) {
-        var min = +inp.min, max = +inp.max, v = +inp.value;
-        inp.style.setProperty('--p', ((v - min) / (max - min) * 100) + '%');
-      }
-      function calc() {
-        var c = Cur.def(), v = +jv.value, m = +ms.value;
-        fill(jv); fill(ms);
-        $('#jobValueOut').textContent = Cur.fmt(v);
-        $('#rangeMin').textContent = Cur.fmt(+jv.min);
-        $('#rangeMax').textContent = Cur.fmt(+jv.max);
-        $('#missedOut').textContent = m;
-        var lostPerMonth = m * WEEKS, bookings = lostPerMonth * CAPTURE, revenue = bookings * v;
-        animate($('#roiMonthly'), revenue, function (n) { return Cur.fmt(n); });
-        animate($('#roiAnnual'), revenue * 12, function (n) { return Cur.fmt(n); });
-        $('#roiLost').textContent = Math.round(lostPerMonth);
-        $('#roiBookings').textContent = Math.round(bookings);
-        $('#roiMult').textContent = (revenue / c.growth).toFixed(1) + '×';
-      }
-      // when the currency changes, keep the same real-world job value and re-scale the slider
-      Cur.subs.push(function (prev) {
-        var c = Cur.def(), usd = (+jv.value) / CURRENCIES[prev].rate;
-        jv.min = c.roiMin; jv.max = c.roiMax; jv.step = 25;
-        var nv = Math.round(usd * c.rate / 25) * 25;
-        jv.value = Math.max(c.roiMin, Math.min(c.roiMax, nv));
-        calc();
-      });
-      jv.addEventListener('input', calc); ms.addEventListener('input', calc);
-      calc();
-    })();
-
-    /* ================================================================
-       LEAD CAPTURE MODAL — "Request Free Custom Demo" (FORM_ENDPOINT)
-       or "Start Instant 14-Day Free Trial" (GUMROAD_CHECKOUT_URL)
-    ================================================================ */
-    (function () {
-      var modal = $('#leadModal'), form = $('#leadForm'), wrap = $('#leadFormWrap'), ok = $('#leadSuccess');
-      var btnTrial = $('#btnTrial'), btnDemo = $('#btnDemo'), formErr = $('#formError'), planInput = $('#f-plan');
-      var TRIAL_LABEL = 'Start Instant 14-Day Free Trial', DEMO_LABEL = 'Request Free Custom Demo';
-      var lastFocus = null;
-
-      function setErr(input, msg) {
-        var p = input.parentNode.querySelector('.err-msg');
-        if (msg) { input.classList.add('err'); input.setAttribute('aria-invalid', 'true'); p.textContent = msg; p.classList.remove('hidden'); }
-        else { input.classList.remove('err'); input.removeAttribute('aria-invalid'); p.textContent = ''; p.classList.add('hidden'); }
-      }
-      function setBusy(btn, busy) {
-        btnTrial.disabled = busy; btnDemo.disabled = busy;
-        btnTrial.textContent = TRIAL_LABEL; btnDemo.textContent = DEMO_LABEL;
-        if (busy) btn.textContent = 'Please wait…';
-      }
-      function open(plan) {
-        lastFocus = document.activeElement;
-        form.reset(); planInput.value = plan || 'Not selected';
-        $$('input.field', form).forEach(function (i) { setErr(i, ''); });
-        formErr.classList.add('hidden');
-        wrap.classList.remove('hidden'); ok.classList.add('hidden');
-        setBusy(btnDemo, false);
-        modal.classList.remove('hidden'); modal.classList.add('flex'); modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        setTimeout(function () { var f = $('#f-business'); if (f) f.focus(); }, 40);
-      }
-      function close() {
-        modal.classList.add('hidden'); modal.classList.remove('flex'); modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) { /* ignore */ } }
-      }
-      function isOpen() { return !modal.classList.contains('hidden'); }
-
-      document.addEventListener('click', function (e) {
-        var o = e.target.closest('[data-open-modal]');
-        if (o) { e.preventDefault(); open(o.getAttribute('data-plan')); return; }
-        if (e.target.closest('[data-close-modal]')) { close(); }
-      });
-      document.addEventListener('keydown', function (e) {
-        if (!isOpen()) return;
-        if (e.key === 'Escape') { close(); return; }
-        if (e.key === 'Tab') {
-          var f = $$('button, input:not([type=hidden]):not([tabindex="-1"]), a[href]', modal).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
-          if (!f.length) return;
-          var first = f[0], last = f[f.length - 1];
-          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
         }
       });
+    });
 
-      $$('input.field', form).forEach(function (i) { i.addEventListener('input', function () { setErr(i, ''); }); });
+    const ticketInput = document.getElementById("ticket");
+    const weeklyInput = document.getElementById("weekly");
 
-      function validate() {
-        var good = true, first = null;
-        function check(id, bad, msg) {
-          var el = $(id), v = el.value.trim(), isBad = bad(v);
-          setErr(el, isBad ? msg : '');
-          if (isBad) { good = false; if (!first) first = el; }
-        }
-        check('#f-business', function (v) { return v.length < 2; }, 'Please enter your business name.');
-        check('#f-website', function (v) { return !/^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(v); }, 'Enter a valid website, e.g. www.yourbusiness.com');
-        check('#f-email', function (v) { return !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }, 'Enter a valid work email.');
-        check('#f-phone', function (v) { var d = v.replace(/\D/g, ''); return !/^[+\d\s().-]+$/.test(v) || d.length < 7 || d.length > 15; }, 'Enter a valid phone or WhatsApp number.');
-        if (first) first.focus();
-        return good;
-      }
-      function payloadFor(kind) {
-        return {
-          intent: kind, // 'demo' | 'trial'
-          business: $('#f-business').value.trim(), website: $('#f-website').value.trim(),
-          email: $('#f-email').value.trim(), phone: $('#f-phone').value.trim(),
-          plan: planInput.value, currency: Cur.code, source: 'aibookingdesk-landing', submittedAt: new Date().toISOString()
-        };
-      }
-      function postLead(payload) {
-        if (!FORM_ENDPOINT) return new Promise(function (res) { setTimeout(res, 700); }); // simulated success
-        return fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
-          .then(function (r) { if (!r.ok) throw new Error('bad status'); });
-      }
-      function showSuccess(title, text, checkoutUrl) {
-        $('#successTitle').textContent = title;
-        $('#successText').textContent = text;
-        var help = $('#checkoutHelp');
-        if (checkoutUrl) { $('#checkoutFallback').href = checkoutUrl; help.classList.remove('hidden'); } else { help.classList.add('hidden'); }
-        wrap.classList.add('hidden'); ok.classList.remove('hidden');
-      }
-      function fail() {
-        setBusy(btnDemo, false);
-        formErr.textContent = 'Something went wrong sending your details. Please try again.';
-        formErr.classList.remove('hidden');
-      }
-      function openCheckout(url) { // anchor click inside the user gesture so popup blockers allow it
-        var a = document.createElement('a');
-        a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.style.display = 'none';
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      }
+    function formatMoney(amountUsd) {
+      const rate = rates[activeCurrency];
+      return rate.symbol + Math.round(amountUsd * rate.mult).toLocaleString("en-US");
+    }
 
-      // Option 1: Request Free Custom Demo -> FORM_ENDPOINT
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        formErr.classList.add('hidden');
-        if ($('#f-hp').value) return; // honeypot
-        if (!validate()) return;
-        var payload = payloadFor('demo');
-        setBusy(btnDemo, true);
-        postLead(payload).then(function () {
-          showSuccess('Demo requested!', 'Thanks, ' + payload.business + ' — we’ll email ' + payload.email + ' to book your free custom demo.');
-        }).catch(fail);
-      });
+    function renderEstimate() {
+      const ticket = Number(ticketInput.value);
+      const weekly = Number(weeklyInput.value);
+      const monthlyMissed = weekly * 4.33;
+      const extraBookings = monthlyMissed * 0.35;
+      const monthlyRev = extraBookings * ticket;
+      const yearlyRev = monthlyRev * 12;
 
-      // Option 2: Start Instant 14-Day Free Trial -> GUMROAD_CHECKOUT_URL
-      btnTrial.addEventListener('click', function () {
-        formErr.classList.add('hidden');
-        if ($('#f-hp').value) return;
-        if (!validate()) return;
-        var payload = payloadFor('trial');
-        var url = (GUMROAD_CHECKOUT_URL || '').trim();
-        if (/^https?:\/\//i.test(url)) {
-          openCheckout(url); // must happen synchronously in the click
-          if (FORM_ENDPOINT) { postLead(payload).catch(function () { /* best-effort lead log */ }); }
-          showSuccess('Your trial checkout is open', 'We opened checkout in a new tab. Finish there to start your 14-day free trial.', url);
-        } else {
-          if (window.console) console.warn('GUMROAD_CHECKOUT_URL is not set — falling back to lead capture.');
-          setBusy(btnTrial, true);
-          postLead(payload).then(function () {
-            showSuccess('You’re on the list!', 'Thanks, ' + payload.business + ' — we’ll email ' + payload.email + ' with your 14-day free trial link.');
-          }).catch(fail);
-        }
-      });
-    })();
+      document.getElementById("ticket-val").textContent = formatMoney(ticket);
+      document.getElementById("weekly-val").textContent = String(weekly);
+      document.getElementById("monthly-missed").textContent = monthlyMissed.toFixed(1);
+      document.getElementById("extra-bookings").textContent = extraBookings.toFixed(2);
+      document.getElementById("monthly-rev").textContent = formatMoney(monthlyRev);
+      document.getElementById("yearly-rev").textContent = formatMoney(yearlyRev);
+    }
 
-    // initial currency: saved choice, else guessed from the browser locale (US / UK / EU / Australia)
-    Cur.set(detectCurrency(), false);
-  })();
+    ticketInput.addEventListener("input", renderEstimate);
+    weeklyInput.addEventListener("input", renderEstimate);
+    document.getElementById("currency").addEventListener("change", (e) => {
+      activeCurrency = e.target.value;
+      renderEstimate();
+    });
+
+    loadIndustry("dental");
+    setScenario(false);
+    renderEstimate();
   </script>
 </body>
 </html>
+
+
